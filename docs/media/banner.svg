@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">FF9 Tetra Master TUI</title>
+  <desc id="desc">Original teal and brass cards set over a slate four-by-four board in a dark terminal-inspired banner.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#152d37"/>
+      <stop offset=".63" stop-color="#111e2a"/>
+      <stop offset="1" stop-color="#10141d"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#28616a"/>
+      <stop offset="1" stop-color="#142d3a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5e1ad"/>
+      <stop offset=".55" stop-color="#be8d50"/>
+      <stop offset="1" stop-color="#805336"/>
+    </linearGradient>
+    <pattern id="board" width="62" height="72" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="58" height="68" rx="3" fill="#182f3b" stroke="#354852"/>
+      <path d="M7 10V7H10M52 7H55V10M55 62V65H52M10 65H7V62" fill="none" stroke="#45646a"/>
+    </pattern>
+    <g id="card">
+      <path d="M8 0H88L96 8V120L88 128H8L0 120V8Z" fill="url(#brass)" stroke="#10141d" stroke-width="2"/>
+      <path d="M13 9H83L87 13V115L83 119H13L9 115V13Z" fill="currentColor" stroke="#442e29" stroke-width="2"/>
+      <path d="M48 20 78 64 48 108 18 64Z" fill="#142d3a" stroke="#e9c685" stroke-width="2.4"/>
+      <path d="M48 31 56 56 73 64 56 72 48 97 40 72 23 64 40 56Z" fill="#73a5a0"/>
+      <path d="M48 31 56 56 73 64H48Z" fill="#f5e1ad"/>
+      <path d="M48 64H73L56 72 48 97Z" fill="#397b7d"/>
+      <path d="M48 54 58 64 48 74 38 64Z" fill="#f5e1ad"/>
+      <path d="M16 16h5v5h-5zm59 0h5v5h-5zm0 91h5v5h-5zm-59 0h5v5h-5z" fill="#e9c685"/>
+    </g>
+    <g id="stone">
+      <path d="M3 18 14 5 35 3 51 12 55 26 51 55 33 64 13 59 3 46Z" fill="#26323b" stroke="#151d24" stroke-width="2"/>
+      <path d="M3 18 14 5 35 3 51 12 55 26 31 33 12 29Z" fill="#929b8f"/>
+      <path d="M12 29 31 33 55 26 51 55 33 64 13 59Z" fill="#47565a"/>
+      <path d="M31 33 55 26 51 55 33 64Z" fill="#35434b"/>
+      <path d="M23 6 19 15 25 21 22 30 30 38 26 46 33 61" fill="none" stroke="#26323b" stroke-width="2"/>
+      <path d="M8 17 14 9 20 9 16 17Z" fill="#839078"/>
+    </g>
+  </defs>
+  <rect width="1200" height="360" rx="17" fill="url(#background)"/>
+  <rect x="1.5" y="1.5" width="1197" height="357" rx="15.5" fill="none" stroke="#354852" stroke-width="1.5"/>
+  <path d="M24 55V28H51M24 305V332H51M1149 28H1176V55M1176 305V332H1149" fill="none" stroke="#be8d50" stroke-width="2"/>
+  <g font-family="Trebuchet MS, Segoe UI, Arial, sans-serif">
+    <text x="78" y="91" font-size="20" font-weight="700" letter-spacing="5" fill="#73a5a0">FF9 / TUI</text>
+    <text x="74" y="181" font-size="88" font-weight="700" letter-spacing="-2" fill="#f5e1ad">TETRA</text>
+    <text x="74" y="255" font-size="88" font-weight="700" letter-spacing="-2" fill="#f5e1ad">MASTER</text>
+    <path d="M80 284H531" stroke="#805336" stroke-width="1.5"/>
+    <text x="80" y="313" font-size="16" font-weight="700" letter-spacing="2.6" fill="#c7d1c9">TERMINAL CARD GAME</text>
+  </g>
+  <g transform="translate(887 36)">
+    <rect x="-9" y="-9" width="266" height="306" rx="11" fill="#101923" stroke="#805336" stroke-width="1.5"/>
+    <rect width="248" height="288" fill="url(#board)"/>
+    <use href="#stone" transform="translate(65 2)"/>
+    <use href="#card" color="#34596a" transform="translate(191 7) scale(.53)"/>
+    <use href="#card" color="#28616a" transform="translate(129 79) scale(.53)"/>
+    <use href="#stone" transform="translate(189 146)"/>
+    <use href="#card" color="#75513d" transform="translate(5 223) scale(.53)"/>
+  </g>
+  <g transform="translate(658 59)">
+    <g transform="translate(4 43) rotate(-17 65 85) scale(1.26)">
+      <use href="#card" color="#213a48"/>
+    </g>
+    <g transform="translate(125 42) rotate(18 61 80) scale(1.26)">
+      <use href="#card" color="#75513d"/>
+    </g>
+    <g transform="translate(65 7) scale(1.77)">
+      <use href="#card" color="#28616a"/>
+      <path d="M9 13H87V115H9Z" fill="url(#field)" opacity=".12"/>
+    </g>
+  </g>
+</svg>

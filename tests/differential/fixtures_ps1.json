@@ -1,0 +1,1432 @@
+{
+  "schema_version": 1,
+  "provenance": "Synthetic deterministic Mulberry32 scenarios derived from ff9-decomp/src/ovl_0d/tm_game.c and cross-checked with Memoria QuadMistGame.cs.",
+  "cases": [
+    {
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "multiple_targets_pause",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 21,
+            "atk": 255,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 24,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 15
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 6
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        }
+      ],
+      "expected": {
+        "phase": {
+          "SelectBattleTarget": {
+            "attacker_pos": 5,
+            "pending_targets": [
+              1,
+              6
+            ]
+          }
+        },
+        "turn": "Player",
+        "move_index": 6,
+        "score": [
+          3,
+          3
+        ],
+        "owners": [
+          [
+            1,
+            "Opponent"
+          ],
+          [
+            5,
+            "Player"
+          ],
+          [
+            6,
+            "Opponent"
+          ],
+          [
+            9,
+            "Opponent"
+          ],
+          [
+            12,
+            "Player"
+          ],
+          [
+            15,
+            "Player"
+          ]
+        ],
+        "last_events": []
+      }
+    },
+    {
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "choose_combo_eliminates_other_target",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 21,
+            "atk": 255,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 24,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 15
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 6
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "SelectBattleTarget": {
+            "defender_pos": 1
+          }
+        }
+      ],
+      "expected": {
+        "phase": "PlaceCard",
+        "turn": "Opponent",
+        "move_index": 6,
+        "score": [
+          6,
+          0
+        ],
+        "owners": [
+          [
+            1,
+            "Player"
+          ],
+          [
+            5,
+            "Player"
+          ],
+          [
+            6,
+            "Player"
+          ],
+          [
+            9,
+            "Player"
+          ],
+          [
+            12,
+            "Player"
+          ],
+          [
+            15,
+            "Player"
+          ]
+        ],
+        "last_events": [
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 1,
+              "atk_stat": 255,
+              "def_stat": 1,
+              "atk_roll": 24,
+              "def_roll": 1,
+              "atk_rem": 231,
+              "def_rem": 0,
+              "attacker_won": true
+            }
+          },
+          {
+            "TypeUpgrade": {
+              "pos": 5,
+              "from": "P",
+              "to": "X"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 1,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Battle"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 6,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Combo"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 9,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "ArrowCapture"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "reverse_order_keeps_second_battle",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 21,
+            "atk": 255,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 24,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 15
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 6
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "SelectBattleTarget": {
+            "defender_pos": 6
+          }
+        }
+      ],
+      "expected": {
+        "phase": "PlaceCard",
+        "turn": "Opponent",
+        "move_index": 6,
+        "score": [
+          6,
+          0
+        ],
+        "owners": [
+          [
+            1,
+            "Player"
+          ],
+          [
+            5,
+            "Player"
+          ],
+          [
+            6,
+            "Player"
+          ],
+          [
+            9,
+            "Player"
+          ],
+          [
+            12,
+            "Player"
+          ],
+          [
+            15,
+            "Player"
+          ]
+        ],
+        "last_events": [
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 6,
+              "atk_stat": 255,
+              "def_stat": 1,
+              "atk_roll": 24,
+              "def_roll": 1,
+              "atk_rem": 231,
+              "def_rem": 0,
+              "attacker_won": true
+            }
+          },
+          {
+            "TypeUpgrade": {
+              "pos": 5,
+              "from": "P",
+              "to": "X"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 6,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Battle"
+            }
+          },
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 1,
+              "atk_stat": 255,
+              "def_stat": 1,
+              "atk_roll": 130,
+              "def_roll": 1,
+              "atk_rem": 125,
+              "def_rem": 0,
+              "attacker_won": true
+            }
+          },
+          {
+            "Capture": {
+              "pos": 1,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Battle"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 9,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "ArrowCapture"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "three_targets_pause_again",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 21,
+            "atk": 255,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 16,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 1,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 15
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 6
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "SelectBattleTarget": {
+            "defender_pos": 6
+          }
+        }
+      ],
+      "expected": {
+        "phase": {
+          "SelectBattleTarget": {
+            "attacker_pos": 5,
+            "pending_targets": [
+              1,
+              9
+            ]
+          }
+        },
+        "turn": "Player",
+        "move_index": 6,
+        "score": [
+          4,
+          2
+        ],
+        "owners": [
+          [
+            1,
+            "Opponent"
+          ],
+          [
+            5,
+            "Player"
+          ],
+          [
+            6,
+            "Player"
+          ],
+          [
+            9,
+            "Opponent"
+          ],
+          [
+            12,
+            "Player"
+          ],
+          [
+            15,
+            "Player"
+          ]
+        ],
+        "last_events": [
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 6,
+              "atk_stat": 255,
+              "def_stat": 1,
+              "atk_roll": 24,
+              "def_roll": 1,
+              "atk_rem": 231,
+              "def_rem": 0,
+              "attacker_won": true
+            }
+          },
+          {
+            "TypeUpgrade": {
+              "pos": 5,
+              "from": "P",
+              "to": "X"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 6,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Battle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "attacker_loss_backlash_one_hop",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 16,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 85,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 16,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 6
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "SelectBattleTarget": {
+            "defender_pos": 1
+          }
+        }
+      ],
+      "expected": {
+        "phase": "PlaceCard",
+        "turn": "Opponent",
+        "move_index": 6,
+        "score": [
+          1,
+          5
+        ],
+        "owners": [
+          [
+            1,
+            "Opponent"
+          ],
+          [
+            4,
+            "Opponent"
+          ],
+          [
+            5,
+            "Opponent"
+          ],
+          [
+            6,
+            "Opponent"
+          ],
+          [
+            8,
+            "Player"
+          ],
+          [
+            9,
+            "Opponent"
+          ]
+        ],
+        "last_events": [
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 1,
+              "atk_stat": 1,
+              "def_stat": 1,
+              "atk_roll": 1,
+              "def_roll": 1,
+              "atk_rem": 0,
+              "def_rem": 0,
+              "attacker_won": false
+            }
+          },
+          {
+            "TypeUpgrade": {
+              "pos": 1,
+              "from": "P",
+              "to": "X"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 5,
+              "from": "Player",
+              "to": "Opponent",
+              "cause": "Battle"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 4,
+              "from": "Player",
+              "to": "Opponent",
+              "cause": "Combo"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "uncontested_capture_no_combo",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 1,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 4,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 15
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 5
+          }
+        }
+      ],
+      "expected": {
+        "phase": "PlaceCard",
+        "turn": "Opponent",
+        "move_index": 4,
+        "score": [
+          3,
+          1
+        ],
+        "owners": [
+          [
+            1,
+            "Player"
+          ],
+          [
+            2,
+            "Opponent"
+          ],
+          [
+            5,
+            "Player"
+          ],
+          [
+            15,
+            "Player"
+          ]
+        ],
+        "last_events": [
+          {
+            "Capture": {
+              "pos": 1,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "ArrowCapture"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "seed": 15739,
+      "first": "Opponent",
+      "blocked": [],
+      "id": "same_turn_two_promotions_change_defense_selection",
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 21,
+            "atk": 255,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 24,
+            "atk": 0,
+            "pdef": 200,
+            "mdef": 1,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 15
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 6
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "SelectBattleTarget": {
+            "defender_pos": 6
+          }
+        }
+      ],
+      "expected": {
+        "phase": "PlaceCard",
+        "turn": "Opponent",
+        "move_index": 6,
+        "score": [
+          6,
+          0
+        ],
+        "owners": [
+          [
+            1,
+            "Player"
+          ],
+          [
+            5,
+            "Player"
+          ],
+          [
+            6,
+            "Player"
+          ],
+          [
+            9,
+            "Player"
+          ],
+          [
+            12,
+            "Player"
+          ],
+          [
+            15,
+            "Player"
+          ]
+        ],
+        "last_events": [
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 6,
+              "atk_stat": 255,
+              "def_stat": 1,
+              "atk_roll": 51,
+              "def_roll": 1,
+              "atk_rem": 204,
+              "def_rem": 0,
+              "attacker_won": true
+            }
+          },
+          {
+            "TypeUpgrade": {
+              "pos": 5,
+              "from": "P",
+              "to": "X"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 6,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Battle"
+            }
+          },
+          {
+            "Battle": {
+              "attacker_pos": 5,
+              "defender_pos": 1,
+              "atk_stat": 255,
+              "def_stat": 1,
+              "atk_roll": 180,
+              "def_roll": 1,
+              "atk_rem": 75,
+              "def_rem": 0,
+              "attacker_won": true
+            }
+          },
+          {
+            "TypeUpgrade": {
+              "pos": 5,
+              "from": "X",
+              "to": "A"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 1,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "Battle"
+            }
+          },
+          {
+            "Capture": {
+              "pos": 9,
+              "from": "Opponent",
+              "to": "Player",
+              "cause": "ArrowCapture"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

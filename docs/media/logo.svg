@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="176" viewBox="0 0 640 176" role="img" aria-labelledby="title desc">
+  <title id="title">FF9 Tetra Master TUI</title>
+  <desc id="desc">Original emblem of three overlapping cards with a four-point compass in teal and gold.</desc>
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#28616a"/>
+      <stop offset="1" stop-color="#142d3a"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5e1ad"/>
+      <stop offset=".55" stop-color="#be8d50"/>
+      <stop offset="1" stop-color="#805336"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="176" rx="16" fill="#101923"/>
+  <rect x="1.5" y="1.5" width="637" height="173" rx="14.5" fill="none" stroke="#354852"/>
+  <g transform="translate(27 24)">
+    <g transform="rotate(-14 66 65)">
+      <rect x="15" y="15" width="78" height="99" rx="7" fill="#142d3a" stroke="#805336" stroke-width="3"/>
+      <rect x="22" y="22" width="64" height="85" rx="3" fill="none" stroke="#397b7d"/>
+    </g>
+    <g transform="rotate(14 66 65)">
+      <rect x="39" y="15" width="78" height="99" rx="7" fill="#213a48" stroke="#805336" stroke-width="3"/>
+      <rect x="46" y="22" width="64" height="85" rx="3" fill="none" stroke="#397b7d"/>
+    </g>
+    <path d="M33 4H99L106 11V117L99 124H33L26 117V11Z" fill="url(#brass)" stroke="#10141d" stroke-width="3"/>
+    <path d="M38 12H94L98 16V112L94 116H38L34 112V16Z" fill="url(#field)" stroke="#442e29" stroke-width="2"/>
+    <path d="M66 23 92 64 66 105 40 64Z" fill="#142d3a" stroke="#e9c685" stroke-width="2.5"/>
+    <path d="M66 33 73 57 87 64 73 71 66 95 59 71 45 64 59 57Z" fill="#73a5a0"/>
+    <path d="M66 33 73 57 87 64H66Z" fill="#f5e1ad"/>
+    <path d="M66 64H87L73 71 66 95Z" fill="#397b7d"/>
+    <path d="M66 54 76 64 66 74 56 64Z" fill="#f5e1ad"/>
+    <path d="M42 20h5v5h-5zm45 0h5v5h-5zm0 83h5v5h-5zm-45 0h5v5h-5z" fill="#e9c685"/>
+  </g>
+  <path d="M185 34V142" stroke="#354852" stroke-width="1.5"/>
+  <g font-family="Trebuchet MS, Segoe UI, Arial, sans-serif">
+    <text x="210" y="50" font-size="15" font-weight="700" letter-spacing="4" fill="#73a5a0">FF9 / TERMINAL CARD GAME</text>
+    <text x="207" y="104" font-size="47" font-weight="700" letter-spacing="-1.4" fill="#f5e1ad">TETRA MASTER</text>
+    <text x="210" y="136" font-size="19" font-weight="700" letter-spacing="5" fill="#be8d50">T U I</text>
+  </g>
+</svg>

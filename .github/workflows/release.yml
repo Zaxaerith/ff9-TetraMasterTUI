@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  asset-and-license-gates:
+    name: Asset and license gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate canonical data and translations
+        run: python tools/validate_data.py
+      - name: Validate sprite protocol and manifest
+        run: python tools/sprite_qa.py --check
+      - name: Check public source and DMCA strip build contract
+        run: python tools/public_source_check.py --check-dmca-strip
+
+  build-release:
+    name: Package (${{ matrix.target_name }})
+    needs: asset-and-license-gates
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target_name: windows-x86_64
+            binary_ext: .exe
+            archive_ext: zip
+          - os: ubuntu-latest
+            target_name: linux-x86_64
+            binary_ext: ""
+            archive_ext: tar.gz
+          - os: macos-latest
+            target_name: macos-aarch64
+            binary_ext: ""
+            archive_ext: tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux gamepad system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libudev-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build release binaries
+        run: |
+          cargo build --release -p tmt-tui --bin tmt
+          cargo build --release -p tmt-ai --bin tmt-engine
+      - name: Package Windows archive
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = "dist/tmt-${{ matrix.target_name }}.zip"
+          $stage = "dist/tmt-${{ matrix.target_name }}"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "target/release/tmt${{ matrix.binary_ext }}" "$stage/"
+          Copy-Item "target/release/tmt-engine${{ matrix.binary_ext }}" "$stage/"
+          Copy-Item LICENSE, NOTICE, README.md, CHANGELOG.md "$stage/"
+          Compress-Archive -Path "$stage/*" -DestinationPath $archive -Force
+          $hash = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
+          "$hash  tmt-${{ matrix.target_name }}.zip" | Out-File -Encoding ascii "$archive.sha256"
+      - name: Package Unix archive
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          archive="dist/tmt-${{ matrix.target_name }}.tar.gz"
+          stage="dist/tmt-${{ matrix.target_name }}"
+          mkdir -p "$stage"
+          cp "target/release/tmt${{ matrix.binary_ext }}" "target/release/tmt-engine${{ matrix.binary_ext }}" LICENSE NOTICE README.md CHANGELOG.md "$stage/"
+          tar -czf "$archive" -C dist "tmt-${{ matrix.target_name }}"
+          (cd dist && shasum -a 256 "tmt-${{ matrix.target_name }}.tar.gz" > "tmt-${{ matrix.target_name }}.tar.gz.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tmt-${{ matrix.target_name }}
+          path: |
+            dist/tmt-${{ matrix.target_name }}.${{ matrix.archive_ext }}
+            dist/tmt-${{ matrix.target_name }}.${{ matrix.archive_ext }}.sha256
+
+  publish:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

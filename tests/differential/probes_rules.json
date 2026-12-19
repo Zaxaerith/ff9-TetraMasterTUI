@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "tiebreak": {
+    "expected": "defender",
+    "reroll": false,
+    "source_ps1": "ff9-decomp/src/ovl_0d/tm_game.c::tm_taskBattle (1737-1779)",
+    "source_memoria": "Memoria/Assembly-CSharp/Global/Quad/Mist/Game/QuadMistGame.cs::PlayGame (425), Calculate (1000-1055)"
+  },
+  "battles": [
+    {
+      "id": "p",
+      "seed": 42,
+      "kind": "P",
+      "a": [
+        189,
+        12,
+        79
+      ],
+      "d": [
+        15,
+        55,
+        82
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 189,
+        "def_stat": 55,
+        "atk_roll": 144,
+        "def_roll": 15,
+        "atk_rem": 45,
+        "def_rem": 40,
+        "attacker_won": true
+      }
+    },
+    {
+      "id": "m",
+      "seed": 42,
+      "kind": "M",
+      "a": [
+        189,
+        12,
+        79
+      ],
+      "d": [
+        15,
+        55,
+        82
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 189,
+        "def_stat": 82,
+        "atk_roll": 144,
+        "def_roll": 2,
+        "atk_rem": 45,
+        "def_rem": 80,
+        "attacker_won": false
+      }
+    },
+    {
+      "id": "x",
+      "seed": 42,
+      "kind": "X",
+      "a": [
+        189,
+        12,
+        79
+      ],
+      "d": [
+        15,
+        55,
+        82
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 189,
+        "def_stat": 55,
+        "atk_roll": 144,
+        "def_roll": 15,
+        "atk_rem": 45,
+        "def_rem": 40,
+        "attacker_won": true
+      }
+    },
+    {
+      "id": "a",
+      "seed": 42,
+      "kind": "A",
+      "a": [
+        14,
+        202,
+        79
+      ],
+      "d": [
+        15,
+        55,
+        82
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 202,
+        "def_stat": 15,
+        "atk_roll": 38,
+        "def_roll": 5,
+        "atk_rem": 164,
+        "def_rem": 10,
+        "attacker_won": true
+      }
+    },
+    {
+      "id": "zero_tie",
+      "seed": 0,
+      "kind": "P",
+      "a": [
+        0,
+        15,
+        15
+      ],
+      "d": [
+        15,
+        0,
+        15
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 1,
+        "def_stat": 1,
+        "atk_roll": 1,
+        "def_roll": 1,
+        "atk_rem": 0,
+        "def_rem": 0,
+        "attacker_won": false
+      }
+    },
+    {
+      "id": "max_boundary",
+      "seed": 1,
+      "kind": "P",
+      "a": [
+        255,
+        12,
+        79
+      ],
+      "d": [
+        15,
+        255,
+        82
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 255,
+        "def_stat": 255,
+        "atk_roll": 248,
+        "def_roll": 57,
+        "atk_rem": 7,
+        "def_rem": 198,
+        "attacker_won": false
+      }
+    },
+    {
+      "id": "nonzero_tie",
+      "seed": 22,
+      "kind": "P",
+      "a": [
+        15,
+        0,
+        0
+      ],
+      "d": [
+        0,
+        20,
+        0
+      ],
+      "expected": {
+        "attacker_pos": 5,
+        "defender_pos": 6,
+        "atk_stat": 15,
+        "def_stat": 20,
+        "atk_roll": 5,
+        "def_roll": 10,
+        "atk_rem": 10,
+        "def_rem": 10,
+        "attacker_won": false
+      }
+    }
+  ],
+  "growth_seeds": {
+    "0": 5,
+    "1": 1,
+    "2": 0
+  },
+  "upgrade_seeds": {
+    "0": 300,
+    "1": 109,
+    "2": 444,
+    "3": 19,
+    "4": 285,
+    "63": 208,
+    "64": 75,
+    "127": 115,
+    "128": 49,
+    "192": 1019,
+    "255": 144
+  },
+  "collector": {
+    "points_at_cap": 1700,
+    "master_min": 1698,
+    "rank_thresholds": [
+      0,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900,
+      1000,
+      1100,
+      1200,
+      1250,
+      1300,
+      1320,
+      1330,
+      1340,
+      1350,
+      1360,
+      1370,
+      1380,
+      1390,
+      1400,
+      1420,
+      1470,
+      1510,
+      1550,
+      1600,
+      1650,
+      1680,
+      1690,
+      1698,
+      1700
+    ],
+    "rank_titles": [
+      "Beginner",
+      "Novice",
+      "Player",
+      "Senior",
+      "Fan",
+      "Leader",
+      "Coach",
+      "Advisor",
+      "Director",
+      "Dealer",
+      "Trader",
+      "Commander",
+      "Doctor",
+      "Professor",
+      "Veteran",
+      "Freak",
+      "Champion",
+      "Analyst",
+      "General",
+      "Expert",
+      "Shark",
+      "Specialist",
+      "Elder",
+      "Dominator",
+      "Maestro",
+      "King",
+      "Wizard",
+      "Authority",
+      "Emperor",
+      "Pro",
+      "Master",
+      "The Collector"
+    ],
+    "species_points": 10,
+    "arrow_pattern_points": 5,
+    "type_points": {
+      "P": 0,
+      "M": 0,
+      "X": 1,
+      "A": 2
+    },
+    "ps1_1700_text_index": 32,
+    "intended_1700_text_index": 31,
+    "source_ps1": "ff9-decomp/src/ovl_36/ovl_36.c::menuCard_calcCollectorPoints, menuCard_refresh; numeric rodata tables not present in checkout",
+    "source_memoria": "Memoria/Assembly-CSharp/Global/Quad/Mist/QuadMistDatabase.cs::MiniGame_GetPlayerPoints, MiniGame_GetCollectorLevel"
+  },
+  "battle_roll": {
+    "zero_stat_as": 1,
+    "remainder_range": "0 <= remainder < displayed_start",
+    "event_roll": "displayed_start - remainder",
+    "source_ps1": "ff9-decomp/src/ovl_0d/tm_game.c::tm_getBattleValues, tm_taskBattle"
+  },
+  "blocks": {
+    "count_weights": [
+      3,
+      4,
+      5,
+      5,
+      10,
+      70,
+      3
+    ],
+    "roll_bounds": [
+      3,
+      7,
+      12,
+      17,
+      27,
+      97,
+      100
+    ],
+    "placement": "independent x/y low two bits, retry occupied cells, one style bit per successful placement; no neighbor restrictions",
+    "source_ps1": "ff9-decomp/src/ovl_0d/tm_game.c::tm_placeBlocks; include/ovl_0d.h TM_BLOCKS_BAND_*",
+    "source_memoria": "Memoria/Assembly-CSharp/Global/Quad/Mist/Game/QuadMistGame.cs::StartGame; Global/Board.cs::RandomBlock"
+  },
+  "capture_order": {
+    "contested_first": true,
+    "one_target_auto": true,
+    "multiple_human_targets_choose": true,
+    "ps1_cpu_last_target_in_arrow_order": true,
+    "combo_hops": 1,
+    "combo_uses_loser_arrows": true,
+    "opposing_arrows_do_not_prevent_combo": true,
+    "attacker_loss_skips_remaining": true,
+    "unopposed_combo": false,
+    "source_ps1": "ff9-decomp/src/ovl_0d/tm_game.c::tm_checkBattles, tm_taskBattleWin, tm_taskBattleLose, tm_setFlips",
+    "source_memoria": "Memoria/Assembly-CSharp/Global/Quad/Mist/Game/QuadMistGame.cs::PlayGame, GenerateCombo"
+  },
+  "growth": {
+    "stat_choices": 3,
+    "growth_on_win": 1,
+    "retry_at_max": false,
+    "upgrade_per_battle": true,
+    "upgrade_masks": {
+      "P": 63,
+      "M": 63,
+      "X": 127
+    },
+    "source_ps1": "ff9-decomp/src/ovl_0d/tm_game.c::tm_taskBattle, tm_returnHand, tm_levelUpStat, tm_levelUpRandom; include/ovl_0d.h TM_UPGRADE_*_MASK",
+    "source_memoria": "Memoria/Assembly-CSharp/Global/Quad/Mist/Card/QuadMistCard.cs::LevelUpInMatch, LevelUpInBattle",
+    "defender_promotion_seed": 42
+  },
+  "scoring": {
+    "in_match": "count placed cards by current owner",
+    "source_ps1": "ff9-decomp/src/ovl_0d/tm_game.c::tm_drawScore, tm_countOnBoard",
+    "source_memoria": "Memoria/Assembly-CSharp/Global/Quad/Mist/Game/QuadMistGame.cs::UpdateScore"
+  }
+}

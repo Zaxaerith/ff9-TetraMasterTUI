@@ -1,0 +1,1811 @@
+{
+  "schema_version": 1,
+  "starter_deck": [0, 1, 2, 3, 5],
+  "start_region": "alexandria",
+  "card_pool_weights": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 12, 2, 1, 1],
+  "provenance": {
+    "slot_weights": "PS1 tm_dealEnemyHand and TM_DECK_BAND constants; Memoria EnemyData.GetCardID confirms the same 256-roll distribution.",
+    "pool_status": {
+      "published_slots": "Published complete slot order or complete ordered observed species list with confirmed rarity bands.",
+      "single_species_documented": "Opponent documented as using only one card species; every slot has that species.",
+      "estimated_from_guide": "Species and known rare-card information from walkthroughs; unobserved slot multiplicities are estimated pending the original deck table."
+    },
+    "ai_level_status": {
+      "field_opcode_verified": "PS1 field opponent index and g_tmOpponents runtime mapping are documented.",
+      "inferred": "Difficulty inferred from story stage or guide; exact opponent table unavailable."
+    },
+    "sources": [
+      "https://www.tozanarkand.it/Final-Fantasy-IX/giocatoricd1-carte.html",
+      "https://www.tozanarkand.it/Final-Fantasy-IX/giocatoricd2-carte.html",
+      "https://www.tozanarkand.it/Final-Fantasy-IX/giocatoricd4-carte.html",
+      "https://gamefaqs.gamespot.com/ps/197338-final-fantasy-ix/faqs/24067",
+      "https://cour89.com/ff9/tips/players.php",
+      "https://gamefaqs.gamespot.com/boards/197338-final-fantasy-ix/74382891",
+      "https://forums.sufficientvelocity.com/threads/lets-play-every-final-fantasy-game-in-order-of-release-now-playing-final-fantasy-x.107090/page-804"
+    ]
+  },
+  "progression": [
+    {
+      "id": "alexandria_start",
+      "disc": 1,
+      "name_key": "world.progress.alexandria_start",
+      "requires": []
+    },
+    {
+      "id": "alexandria_departure",
+      "disc": 1,
+      "name_key": "world.progress.alexandria_departure",
+      "requires": [
+        "alexandria_start"
+      ]
+    },
+    {
+      "id": "dali_arrival",
+      "disc": 1,
+      "name_key": "world.progress.dali_arrival",
+      "requires": [
+        "alexandria_departure"
+      ]
+    },
+    {
+      "id": "lindblum_arrival",
+      "disc": 1,
+      "name_key": "world.progress.lindblum_arrival",
+      "requires": [
+        "dali_arrival"
+      ]
+    },
+    {
+      "id": "south_gate_open",
+      "disc": 2,
+      "name_key": "world.progress.south_gate_open",
+      "requires": [
+        "lindblum_arrival"
+      ]
+    },
+    {
+      "id": "treno_first_visit",
+      "disc": 2,
+      "name_key": "world.progress.treno_first_visit",
+      "requires": [
+        "south_gate_open"
+      ]
+    },
+    {
+      "id": "cleyra_arrival",
+      "disc": 2,
+      "name_key": "world.progress.cleyra_arrival",
+      "requires": [
+        "lindblum_arrival"
+      ]
+    },
+    {
+      "id": "cleyra_destroyed",
+      "disc": 2,
+      "name_key": "world.progress.cleyra_destroyed",
+      "requires": [
+        "cleyra_arrival"
+      ]
+    },
+    {
+      "id": "fossil_roo_entered",
+      "disc": 2,
+      "name_key": "world.progress.fossil_roo_entered",
+      "requires": [
+        "cleyra_destroyed"
+      ]
+    },
+    {
+      "id": "conde_petie_arrival",
+      "disc": 2,
+      "name_key": "world.progress.conde_petie_arrival",
+      "requires": [
+        "fossil_roo_entered"
+      ]
+    },
+    {
+      "id": "black_mage_village_arrival",
+      "disc": 2,
+      "name_key": "world.progress.black_mage_village_arrival",
+      "requires": [
+        "conde_petie_arrival"
+      ]
+    },
+    {
+      "id": "madain_sari_arrival",
+      "disc": 2,
+      "name_key": "world.progress.madain_sari_arrival",
+      "requires": [
+        "black_mage_village_arrival"
+      ]
+    },
+    {
+      "id": "alexandria_return",
+      "disc": 3,
+      "name_key": "world.progress.alexandria_return",
+      "requires": [
+        "madain_sari_arrival"
+      ]
+    },
+    {
+      "id": "treno_tournament_started",
+      "disc": 3,
+      "name_key": "world.progress.treno_tournament_started",
+      "requires": [
+        "alexandria_return",
+        "treno_first_visit"
+      ]
+    },
+    {
+      "id": "hippos_prize_seen",
+      "disc": 3,
+      "name_key": "world.progress.hippos_prize_seen",
+      "requires": [
+        "treno_tournament_started"
+      ]
+    },
+    {
+      "id": "treno_round_1_won",
+      "disc": 3,
+      "name_key": "world.progress.treno_round_1_won",
+      "requires": [
+        "treno_tournament_started"
+      ]
+    },
+    {
+      "id": "treno_round_2_won",
+      "disc": 3,
+      "name_key": "world.progress.treno_round_2_won",
+      "requires": [
+        "treno_round_1_won"
+      ]
+    },
+    {
+      "id": "treno_tournament_finished",
+      "disc": 3,
+      "name_key": "world.progress.treno_tournament_finished",
+      "requires": [
+        "treno_round_2_won"
+      ]
+    },
+    {
+      "id": "blue_narciss_obtained",
+      "disc": 3,
+      "name_key": "world.progress.blue_narciss_obtained",
+      "requires": [
+        "treno_tournament_finished"
+      ]
+    },
+    {
+      "id": "daguerreo_arrival",
+      "disc": 3,
+      "name_key": "world.progress.daguerreo_arrival",
+      "requires": [
+        "blue_narciss_obtained"
+      ]
+    },
+    {
+      "id": "treasure_hunter_s_revealed",
+      "disc": 3,
+      "name_key": "world.progress.treasure_hunter_s_revealed",
+      "requires": [
+        "daguerreo_arrival"
+      ]
+    },
+    {
+      "id": "sky_chocobo_obtained",
+      "disc": 3,
+      "name_key": "world.progress.sky_chocobo_obtained",
+      "requires": [
+        "blue_narciss_obtained"
+      ]
+    },
+    {
+      "id": "chocobo_paradise_entered",
+      "disc": 3,
+      "name_key": "world.progress.chocobo_paradise_entered",
+      "requires": [
+        "sky_chocobo_obtained"
+      ]
+    },
+    {
+      "id": "chocobo_treasures_completed",
+      "disc": 3,
+      "name_key": "world.progress.chocobo_treasures_completed",
+      "requires": [
+        "chocobo_paradise_entered"
+      ]
+    },
+    {
+      "id": "disc_4",
+      "disc": 4,
+      "name_key": "world.progress.disc_4",
+      "requires": [
+        "treno_tournament_finished"
+      ]
+    },
+    {
+      "id": "lani_available",
+      "disc": 4,
+      "name_key": "world.progress.lani_available",
+      "requires": [
+        "disc_4",
+        "madain_sari_arrival"
+      ]
+    },
+    {
+      "id": "memoria_entered",
+      "disc": 4,
+      "name_key": "world.progress.memoria_entered",
+      "requires": [
+        "disc_4"
+      ]
+    },
+    {
+      "id": "memoria_stairs_of_time",
+      "disc": 4,
+      "name_key": "world.progress.memoria_stairs_of_time",
+      "requires": [
+        "memoria_entered"
+      ]
+    },
+    {
+      "id": "memoria_recollection",
+      "disc": 4,
+      "name_key": "world.progress.memoria_recollection",
+      "requires": [
+        "memoria_stairs_of_time"
+      ]
+    },
+    {
+      "id": "memoria_lost_memory",
+      "disc": 4,
+      "name_key": "world.progress.memoria_lost_memory",
+      "requires": [
+        "memoria_recollection"
+      ]
+    },
+    {
+      "id": "memoria_time_warp",
+      "disc": 4,
+      "name_key": "world.progress.memoria_time_warp",
+      "requires": [
+        "memoria_lost_memory"
+      ]
+    },
+    {
+      "id": "memoria_stairs",
+      "disc": 4,
+      "name_key": "world.progress.memoria_stairs",
+      "requires": [
+        "memoria_time_warp"
+      ]
+    }
+  ],
+  "tournament": {
+    "id": "treno_card_tournament",
+    "name_key": "world.tournament.treno",
+    "region_id": "treno",
+    "location_id": "card_stadium",
+    "unlock": "treno_tournament_started",
+    "rounds": [
+      {
+        "round": 1,
+        "opponent_ids": [
+          "attic_man_wake"
+        ],
+        "advance_on": "win",
+        "completion": "treno_round_1_won"
+      },
+      {
+        "round": 2,
+        "opponent_ids": [
+          "cardona_bishop",
+          "mario"
+        ],
+        "advance_on": "win",
+        "completion": "treno_round_2_won"
+      },
+      {
+        "round": 3,
+        "opponent_ids": [
+          "sailor_erin"
+        ],
+        "advance_on": "decisive_result",
+        "completion": "treno_tournament_finished"
+      }
+    ]
+  },
+  "dialogue": {
+    "victory": {
+      "i18n_key": "world.dialogue.victory"
+    },
+    "defeat": {
+      "i18n_key": "world.dialogue.defeat"
+    },
+    "draw": {
+      "i18n_key": "world.dialogue.draw"
+    }
+  },
+  "regions": [
+    {
+      "id": "alexandria",
+      "name_key": "world.region.alexandria",
+      "sprite_key": "maps/alexandria.px",
+      "unlock": "alexandria_start",
+      "locations": [
+        {
+          "id": "main_street",
+          "name_key": "world.location.alexandria.main_street"
+        },
+        {
+          "id": "square",
+          "name_key": "world.location.alexandria.square"
+        },
+        {
+          "id": "pub",
+          "name_key": "world.location.alexandria.pub"
+        },
+        {
+          "id": "inn",
+          "name_key": "world.location.alexandria.inn"
+        },
+        {
+          "id": "steeple",
+          "name_key": "world.location.alexandria.steeple"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "alleyway_jack",
+          "name_key": "world.npc.alleyway_jack",
+          "location_id": "pub",
+          "unlock": "alexandria_start",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [1, 3, 4, 5, 6, 1, 3, 4, 5, 6, 1, 3, 10, 18, 23, 33],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.teacher"
+            }
+          },
+          "available_until": "alexandria_departure"
+        },
+        {
+          "id": "mick",
+          "name_key": "world.npc.mick",
+          "location_id": "main_street",
+          "unlock": "alexandria_start",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 7, 7, 7, 7],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          },
+          "available_until": "alexandria_departure"
+        },
+        {
+          "id": "alexandria_lord",
+          "name_key": "world.npc.alexandria_lord",
+          "location_id": "main_street",
+          "unlock": "alexandria_start",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 7, 15, 20, 30],
+          "card_pool_status": "published_slots",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          },
+          "available_until": "alexandria_departure",
+          "deck_id": 0
+        },
+        {
+          "id": "hippaul",
+          "name_key": "world.npc.hippaul",
+          "location_id": "inn",
+          "unlock": "alexandria_start",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 3, 4, 5, 6, 0, 3, 4, 5, 6, 0, 3, 10, 18, 23, 33],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          },
+          "available_until": "alexandria_departure"
+        },
+        {
+          "id": "tom",
+          "name_key": "world.npc.tom",
+          "location_id": "steeple",
+          "unlock": "alexandria_start",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 8, 8, 8, 8],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          },
+          "available_until": "alexandria_departure"
+        },
+        {
+          "id": "weimar",
+          "name_key": "world.npc.weimar",
+          "location_id": "steeple",
+          "unlock": "alexandria_return",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [14, 15, 16, 17, 18, 19, 14, 15, 16, 17, 18, 19, 21, 28, 44, 21],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dali",
+      "name_key": "world.region.dali",
+      "sprite_key": "maps/dali.px",
+      "unlock": "dali_arrival",
+      "locations": [
+        {
+          "id": "weapon_shop",
+          "name_key": "world.location.dali.weapon_shop"
+        },
+        {
+          "id": "windmill",
+          "name_key": "world.location.dali.windmill"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "shopkeeper_eve",
+          "name_key": "world.npc.shopkeeper_eve",
+          "location_id": "weapon_shop",
+          "unlock": "dali_arrival",
+          "ai_level": 0,
+          "ai_level_status": "field_opcode_verified",
+          "card_pool": [0, 3, 4, 5, 6, 10, 0, 3, 4, 5, 6, 10, 18, 33, 18, 33],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.merchant"
+            }
+          },
+          "available_until": "disc_4",
+          "deck_id": 3,
+          "opponent_id": 12
+        },
+        {
+          "id": "part_time_jeff",
+          "name_key": "world.npc.part_time_jeff",
+          "location_id": "weapon_shop",
+          "unlock": "disc_4",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [8, 9, 10, 11, 15, 8, 9, 10, 11, 15, 8, 9, 38, 38, 38, 38],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.merchant"
+            }
+          }
+        },
+        {
+          "id": "part_time_mary",
+          "name_key": "world.npc.part_time_mary",
+          "location_id": "weapon_shop",
+          "unlock": "disc_4",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [1, 4, 5, 6, 7, 11, 1, 4, 5, 6, 7, 11, 19, 24, 19, 24],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.merchant"
+            }
+          }
+        },
+        {
+          "id": "dold",
+          "name_key": "world.npc.dold",
+          "location_id": "windmill",
+          "unlock": "disc_4",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 1, 2, 3, 7, 0, 1, 2, 3, 7, 0, 1, 2, 3, 7, 0],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "observatory_mountain",
+      "name_key": "world.region.observatory_mountain",
+      "sprite_key": "maps/observatory_mountain.px",
+      "unlock": "dali_arrival",
+      "locations": [
+        {
+          "id": "hut",
+          "name_key": "world.location.observatory_mountain.hut"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "morrid",
+          "name_key": "world.npc.morrid",
+          "location_id": "hut",
+          "unlock": "dali_arrival",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 2, 3, 4, 5, 0, 2, 3, 4, 5, 0, 2, 9, 9, 9, 9],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.traveler"
+            }
+          },
+          "available_until": "treno_tournament_finished"
+        }
+      ]
+    },
+    {
+      "id": "lindblum",
+      "name_key": "world.region.lindblum",
+      "sprite_key": "maps/lindblum.px",
+      "unlock": "lindblum_arrival",
+      "locations": [
+        {
+          "id": "business_district",
+          "name_key": "world.location.lindblum.business_district"
+        },
+        {
+          "id": "shopping_area",
+          "name_key": "world.location.lindblum.shopping_area"
+        },
+        {
+          "id": "residence",
+          "name_key": "world.location.lindblum.residence"
+        },
+        {
+          "id": "theater_district",
+          "name_key": "world.location.lindblum.theater_district"
+        },
+        {
+          "id": "studio",
+          "name_key": "world.location.lindblum.studio"
+        },
+        {
+          "id": "station",
+          "name_key": "world.location.lindblum.station"
+        },
+        {
+          "id": "theater_station",
+          "name_key": "world.location.lindblum.theater_station"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "card_freak_gon",
+          "name_key": "world.npc.card_freak_gon",
+          "location_id": "residence",
+          "unlock": "lindblum_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [1, 4, 5, 6, 7, 11, 1, 4, 5, 6, 7, 11, 19, 24, 34, 19],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        },
+        {
+          "id": "marsha",
+          "name_key": "world.npc.marsha",
+          "location_id": "business_district",
+          "unlock": "lindblum_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [1, 4, 5, 6, 7, 11, 1, 4, 5, 6, 7, 11, 19, 24, 34, 19],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          }
+        },
+        {
+          "id": "artist_michael",
+          "name_key": "world.npc.artist_michael",
+          "location_id": "studio",
+          "unlock": "lindblum_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 13, 21, 13, 21],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        },
+        {
+          "id": "old_margaret",
+          "name_key": "world.npc.old_margaret",
+          "location_id": "station",
+          "unlock": "lindblum_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [1, 4, 5, 6, 7, 8, 11, 1, 4, 5, 6, 7, 19, 24, 34, 19],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        },
+        {
+          "id": "marian",
+          "name_key": "world.npc.marian",
+          "location_id": "theater_station",
+          "unlock": "lindblum_arrival",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [7, 8, 9, 6, 7, 8, 9, 6, 7, 8, 9, 6, 13, 26, 13, 26],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.traveler"
+            }
+          }
+        },
+        {
+          "id": "olivier",
+          "name_key": "world.npc.olivier",
+          "location_id": "shopping_area",
+          "unlock": "alexandria_return",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [25, 36, 37, 38, 39, 25, 36, 37, 38, 39, 25, 36, 42, 67, 42, 67],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "south_gate",
+      "name_key": "world.region.south_gate",
+      "sprite_key": "maps/south_gate.px",
+      "unlock": "south_gate_open",
+      "locations": [
+        {
+          "id": "rest_area",
+          "name_key": "world.location.south_gate.rest_area"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "south_gate_worker",
+          "name_key": "world.npc.south_gate_worker",
+          "location_id": "rest_area",
+          "unlock": "south_gate_open",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [8, 9, 10, 11, 14, 8, 9, 10, 11, 14, 8, 9, 22, 27, 28, 22],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.traveler"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "treno",
+      "name_key": "world.region.treno",
+      "sprite_key": "maps/treno.px",
+      "unlock": "treno_first_visit",
+      "locations": [
+        {
+          "id": "slums",
+          "name_key": "world.location.treno.slums"
+        },
+        {
+          "id": "knights_house",
+          "name_key": "world.location.treno.knights_house"
+        },
+        {
+          "id": "queens_house",
+          "name_key": "world.location.treno.queens_house"
+        },
+        {
+          "id": "card_stadium",
+          "name_key": "world.location.treno.card_stadium"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "treno_old_man",
+          "name_key": "world.npc.treno_old_man",
+          "location_id": "knights_house",
+          "unlock": "treno_first_visit",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [0, 1, 2, 3, 7, 0, 1, 2, 3, 7, 0, 1, 15, 15, 15, 15],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          }
+        },
+        {
+          "id": "natalie",
+          "name_key": "world.npc.natalie",
+          "location_id": "slums",
+          "unlock": "treno_first_visit",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [8, 9, 10, 11, 13, 8, 9, 10, 11, 13, 8, 9, 22, 27, 28, 22],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        },
+        {
+          "id": "queen_stella",
+          "name_key": "world.npc.queen_stella",
+          "location_id": "queens_house",
+          "unlock": "treno_first_visit",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [9, 10, 11, 15, 9, 10, 11, 15, 9, 10, 11, 15, 23, 28, 23, 28],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          }
+        },
+        {
+          "id": "treno_father",
+          "name_key": "world.npc.treno_father",
+          "location_id": "card_stadium",
+          "unlock": "treno_first_visit",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [3, 4, 5, 6, 11, 3, 4, 5, 6, 11, 3, 4, 5, 6, 11, 3],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          }
+        },
+        {
+          "id": "attic_man_wake",
+          "name_key": "world.npc.attic_man_wake",
+          "location_id": "card_stadium",
+          "unlock": "treno_tournament_started",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 19],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.tournament"
+            }
+          },
+          "available_until": "treno_round_1_won",
+          "tournament_round": 1
+        },
+        {
+          "id": "cardona_bishop",
+          "name_key": "world.npc.cardona_bishop",
+          "location_id": "card_stadium",
+          "unlock": "treno_round_1_won",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 10, 11, 12, 13],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.tournament"
+            }
+          },
+          "available_until": "treno_round_2_won",
+          "tournament_round": 2,
+          "excludes_flags": [
+            "hippos_prize_seen"
+          ]
+        },
+        {
+          "id": "mario",
+          "name_key": "world.npc.mario",
+          "location_id": "card_stadium",
+          "unlock": "treno_round_1_won",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [76, 91, 97, 76, 91, 97, 76, 91, 97, 76, 91, 97, 76, 91, 97, 76],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.tournament"
+            }
+          },
+          "available_until": "treno_round_2_won",
+          "tournament_round": 2,
+          "requires_flags": [
+            "hippos_prize_seen"
+          ]
+        },
+        {
+          "id": "sailor_erin",
+          "name_key": "world.npc.sailor_erin",
+          "location_id": "card_stadium",
+          "unlock": "treno_round_2_won",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92],
+          "card_pool_status": "single_species_documented",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.champion"
+            }
+          },
+          "available_until": "treno_tournament_finished",
+          "tournament_round": 3
+        },
+        {
+          "id": "patient_fanni",
+          "name_key": "world.npc.patient_fanni",
+          "location_id": "card_stadium",
+          "unlock": "treno_tournament_finished",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [14, 15, 16, 17, 18, 19, 14, 15, 16, 17, 18, 19, 25, 26, 27, 25],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          },
+          "available_until": "disc_4"
+        },
+        {
+          "id": "card_freak_cil",
+          "name_key": "world.npc.card_freak_cil",
+          "location_id": "card_stadium",
+          "unlock": "treno_tournament_finished",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [42, 43, 44, 45, 42, 43, 44, 45, 42, 43, 44, 45, 96, 96, 96, 96],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          },
+          "available_until": "disc_4"
+        },
+        {
+          "id": "straight_shooter_shak",
+          "name_key": "world.npc.straight_shooter_shak",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [44, 45, 46, 47, 44, 45, 46, 47, 44, 45, 46, 47, 59, 68, 71, 59],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "oglop_master_bon",
+          "name_key": "world.npc.oglop_master_bon",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92],
+          "card_pool_status": "single_species_documented",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "bomb_master_shannon",
+          "name_key": "world.npc.bomb_master_shannon",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
+          "card_pool_status": "single_species_documented",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "beast_master_gilbert",
+          "name_key": "world.npc.beast_master_gilbert",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [49, 50, 51, 52, 49, 50, 51, 52, 49, 50, 51, 52, 54, 54, 54, 54],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "magic_master_thalisa",
+          "name_key": "world.npc.magic_master_thalisa",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [56, 57, 58, 56, 57, 58, 56, 57, 58, 56, 57, 58, 56, 57, 58, 56],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "malboro_master_joe",
+          "name_key": "world.npc.malboro_master_joe",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 92, 92, 92, 92],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "weapon_master_hunt",
+          "name_key": "world.npc.weapon_master_hunt",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [77, 77, 77, 79, 79, 79, 71, 71, 71, 72, 72, 72, 71, 70, 70, 70],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "eidolon_master_leyra",
+          "name_key": "world.npc.eidolon_master_leyra",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [59, 60, 61, 62, 63, 64, 65, 67, 59, 60, 61, 62, 66, 68, 69, 66],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "worker_9",
+          "name_key": "world.npc.worker_9",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52],
+          "card_pool_status": "single_species_documented",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        },
+        {
+          "id": "gilberts_teacher",
+          "name_key": "world.npc.gilberts_teacher",
+          "location_id": "card_stadium",
+          "unlock": "disc_4",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51],
+          "card_pool_status": "single_species_documented",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.specialist"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cleyra",
+      "name_key": "world.region.cleyra",
+      "sprite_key": "maps/cleyra.px",
+      "unlock": "cleyra_arrival",
+      "locations": [
+        {
+          "id": "town",
+          "name_key": "world.location.cleyra.town"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "burmecian_kid_jack",
+          "name_key": "world.npc.burmecian_kid_jack",
+          "location_id": "town",
+          "unlock": "cleyra_arrival",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [11, 12, 13, 14, 11, 12, 13, 14, 11, 12, 13, 14, 18, 18, 18, 18],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          }
+        },
+        {
+          "id": "burmecian_guard_dan",
+          "name_key": "world.npc.burmecian_guard_dan",
+          "location_id": "town",
+          "unlock": "cleyra_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [10, 11, 12, 13, 17, 10, 11, 12, 13, 17, 10, 11, 12, 13, 17, 10],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.traveler"
+            }
+          }
+        }
+      ],
+      "available_until": "cleyra_destroyed"
+    },
+    {
+      "id": "fossil_roo",
+      "name_key": "world.region.fossil_roo",
+      "sprite_key": "maps/fossil_roo.px",
+      "unlock": "fossil_roo_entered",
+      "locations": [
+        {
+          "id": "cavern",
+          "name_key": "world.location.fossil_roo.cavern"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "treasure_hunter",
+          "name_key": "world.npc.treasure_hunter",
+          "location_id": "cavern",
+          "unlock": "fossil_roo_entered",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [13, 14, 15, 16, 13, 14, 15, 16, 13, 14, 15, 16, 28, 43, 28, 43],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.traveler"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "conde_petie",
+      "name_key": "world.region.conde_petie",
+      "sprite_key": "maps/conde_petie.px",
+      "unlock": "conde_petie_arrival",
+      "locations": [
+        {
+          "id": "item_shop",
+          "name_key": "world.location.conde_petie.item_shop"
+        },
+        {
+          "id": "corridor",
+          "name_key": "world.location.conde_petie.corridor"
+        },
+        {
+          "id": "inn",
+          "name_key": "world.location.conde_petie.inn"
+        },
+        {
+          "id": "shrine",
+          "name_key": "world.location.conde_petie.shrine"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "lucky_martin",
+          "name_key": "world.npc.lucky_martin",
+          "location_id": "item_shop",
+          "unlock": "conde_petie_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [14, 15, 16, 17, 14, 15, 16, 17, 14, 15, 16, 17, 21, 21, 21, 21],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.merchant"
+            }
+          }
+        },
+        {
+          "id": "billy_cowherder",
+          "name_key": "world.npc.billy_cowherder",
+          "location_id": "corridor",
+          "unlock": "conde_petie_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [15, 16, 17, 18, 22, 91, 15, 16, 17, 18, 22, 91, 15, 16, 17, 18],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.beginner"
+            }
+          }
+        },
+        {
+          "id": "barbara_gibgab",
+          "name_key": "world.npc.barbara_gibgab",
+          "location_id": "inn",
+          "unlock": "conde_petie_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [14, 15, 16, 17, 18, 14, 15, 16, 17, 18, 14, 15, 16, 17, 18, 14],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.merchant"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "black_mage_village",
+      "name_key": "world.region.black_mage_village",
+      "sprite_key": "maps/black_mage_village.px",
+      "unlock": "black_mage_village_arrival",
+      "locations": [
+        {
+          "id": "entrance",
+          "name_key": "world.location.black_mage_village.entrance"
+        },
+        {
+          "id": "watermill",
+          "name_key": "world.location.black_mage_village.watermill"
+        },
+        {
+          "id": "inn",
+          "name_key": "world.location.black_mage_village.inn"
+        },
+        {
+          "id": "pond",
+          "name_key": "world.location.black_mage_village.pond"
+        },
+        {
+          "id": "synthesist",
+          "name_key": "world.location.black_mage_village.synthesist"
+        },
+        {
+          "id": "cemetery",
+          "name_key": "world.location.black_mage_village.cemetery"
+        },
+        {
+          "id": "chocobo_nest",
+          "name_key": "world.location.black_mage_village.chocobo_nest"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "black_mage_24",
+          "name_key": "world.npc.black_mage_24",
+          "location_id": "entrance",
+          "unlock": "black_mage_village_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [10, 11, 12, 13, 19, 10, 11, 12, 13, 19, 10, 11, 30, 31, 32, 33],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          },
+          "available_until": "disc_4"
+        },
+        {
+          "id": "black_mage_24_late",
+          "name_key": "world.npc.black_mage_24_late",
+          "location_id": "entrance",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [30, 31, 32, 33, 37, 30, 31, 32, 33, 37, 30, 31, 45, 45, 45, 45],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_33",
+          "name_key": "world.npc.black_mage_33",
+          "location_id": "watermill",
+          "unlock": "black_mage_village_arrival",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [15, 16, 17, 18, 19, 15, 16, 17, 18, 19, 15, 16, 21, 91, 21, 91],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          },
+          "available_until": "disc_4"
+        },
+        {
+          "id": "black_mage_33_late",
+          "name_key": "world.npc.black_mage_33_late",
+          "location_id": "watermill",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [40, 41, 42, 43, 47, 40, 41, 42, 43, 47, 40, 41, 58, 58, 58, 58],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_123",
+          "name_key": "world.npc.black_mage_123",
+          "location_id": "inn",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [32, 33, 34, 35, 39, 32, 33, 34, 35, 39, 32, 33, 34, 35, 39, 32],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_234",
+          "name_key": "world.npc.black_mage_234",
+          "location_id": "inn",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [33, 34, 35, 36, 40, 33, 34, 35, 36, 40, 33, 34, 35, 36, 40, 33],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_44",
+          "name_key": "world.npc.black_mage_44",
+          "location_id": "pond",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [36, 37, 38, 39, 36, 37, 38, 39, 36, 37, 38, 39, 63, 63, 63, 63],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_189",
+          "name_key": "world.npc.black_mage_189",
+          "location_id": "pond",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [35, 36, 37, 38, 42, 35, 36, 37, 38, 42, 35, 36, 37, 38, 42, 35],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_192",
+          "name_key": "world.npc.black_mage_192",
+          "location_id": "synthesist",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [38, 39, 40, 41, 38, 39, 40, 41, 38, 39, 40, 41, 45, 45, 45, 45],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "black_mage_56",
+          "name_key": "world.npc.black_mage_56",
+          "location_id": "cemetery",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [39, 40, 41, 42, 46, 39, 40, 41, 42, 46, 39, 40, 76, 76, 76, 76],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "genome_entrance",
+          "name_key": "world.npc.genome_entrance",
+          "location_id": "entrance",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [31, 32, 33, 34, 38, 31, 32, 33, 34, 38, 31, 32, 46, 46, 46, 46],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "genome_inn",
+          "name_key": "world.npc.genome_inn",
+          "location_id": "inn",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [34, 35, 36, 37, 34, 35, 36, 37, 34, 35, 36, 37, 96, 96, 96, 96],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        },
+        {
+          "id": "genome_chocobo_nest",
+          "name_key": "world.npc.genome_chocobo_nest",
+          "location_id": "chocobo_nest",
+          "unlock": "disc_4",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [41, 42, 43, 44, 41, 42, 43, 44, 41, 42, 43, 44, 48, 48, 48, 48],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.mage"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "madain_sari",
+      "name_key": "world.region.madain_sari",
+      "sprite_key": "maps/madain_sari.px",
+      "unlock": "madain_sari_arrival",
+      "locations": [
+        {
+          "id": "kitchen",
+          "name_key": "world.location.madain_sari.kitchen"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "lani",
+          "name_key": "world.npc.lani",
+          "location_id": "kitchen",
+          "unlock": "lani_available",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [37, 38, 39, 40, 44, 37, 38, 39, 40, 44, 37, 38, 60, 67, 60, 67],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.champion"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "daguerreo",
+      "name_key": "world.region.daguerreo",
+      "sprite_key": "maps/daguerreo.px",
+      "unlock": "daguerreo_arrival",
+      "locations": [
+        {
+          "id": "entrance",
+          "name_key": "world.location.daguerreo.entrance"
+        },
+        {
+          "id": "right_hall",
+          "name_key": "world.location.daguerreo.right_hall"
+        },
+        {
+          "id": "left_hall",
+          "name_key": "world.location.daguerreo.left_hall"
+        },
+        {
+          "id": "library",
+          "name_key": "world.location.daguerreo.library"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "four_armed_man",
+          "name_key": "world.npc.four_armed_man",
+          "location_id": "right_hall",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 0,
+          "ai_level_status": "inferred",
+          "card_pool": [80, 81, 83, 84, 85, 86, 80, 81, 83, 84, 85, 86, 82, 87, 82, 87],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.collector"
+            }
+          },
+          "available_until": "treasure_hunter_s_revealed"
+        },
+        {
+          "id": "daguerreo_adventurer",
+          "name_key": "world.npc.daguerreo_adventurer",
+          "location_id": "entrance",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [25, 26, 27, 28, 29, 30, 31, 32, 25, 26, 27, 28, 40, 45, 40, 45],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.traveler"
+            }
+          }
+        },
+        {
+          "id": "booklover",
+          "name_key": "world.npc.booklover",
+          "location_id": "entrance",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [25, 26, 27, 28, 29, 30, 31, 32, 25, 26, 27, 28, 40, 45, 40, 45],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.scholar"
+            }
+          }
+        },
+        {
+          "id": "bookworm",
+          "name_key": "world.npc.bookworm",
+          "location_id": "entrance",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [26, 27, 28, 32, 33, 37, 41, 26, 27, 28, 32, 33, 46, 91, 46, 91],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.scholar"
+            }
+          }
+        },
+        {
+          "id": "daguerreo_weaponsmith",
+          "name_key": "world.npc.daguerreo_weaponsmith",
+          "location_id": "left_hall",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [27, 32, 33, 38, 39, 44, 27, 32, 33, 38, 39, 44, 96, 96, 96, 96],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.merchant"
+            }
+          }
+        },
+        {
+          "id": "engineer_zebolt",
+          "name_key": "world.npc.engineer_zebolt",
+          "location_id": "library",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [25, 29, 38, 42, 43, 25, 29, 38, 42, 43, 25, 29, 48, 48, 48, 48],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.scholar"
+            }
+          }
+        },
+        {
+          "id": "daguerreo_librarian",
+          "name_key": "world.npc.daguerreo_librarian",
+          "location_id": "library",
+          "unlock": "daguerreo_arrival",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [26, 29, 38, 42, 43, 26, 29, 38, 42, 43, 26, 29, 40, 40, 40, 40],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.scholar"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chocobo_paradise",
+      "name_key": "world.region.chocobo_paradise",
+      "sprite_key": "maps/chocobo_paradise.px",
+      "unlock": "chocobo_paradise_entered",
+      "locations": [
+        {
+          "id": "throne",
+          "name_key": "world.location.chocobo_paradise.throne"
+        },
+        {
+          "id": "lower_level",
+          "name_key": "world.location.chocobo_paradise.lower_level"
+        },
+        {
+          "id": "pool",
+          "name_key": "world.location.chocobo_paradise.pool"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "fat_chocobo",
+          "name_key": "world.npc.fat_chocobo",
+          "location_id": "throne",
+          "unlock": "chocobo_paradise_entered",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 89, 89, 98, 98],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.chocobo"
+            }
+          }
+        },
+        {
+          "id": "mountain_chocobo",
+          "name_key": "world.npc.mountain_chocobo",
+          "location_id": "throne",
+          "unlock": "chocobo_treasures_completed",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [10, 11, 12, 13, 17, 18, 25, 28, 30, 40, 10, 11, 12, 13, 17, 18],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.chocobo"
+            }
+          }
+        },
+        {
+          "id": "reef_chocobo",
+          "name_key": "world.npc.reef_chocobo",
+          "location_id": "pool",
+          "unlock": "chocobo_treasures_completed",
+          "ai_level": 1,
+          "ai_level_status": "inferred",
+          "card_pool": [10, 11, 12, 13, 25, 28, 30, 10, 11, 12, 13, 25, 28, 30, 10, 11],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.chocobo"
+            }
+          }
+        },
+        {
+          "id": "sea_chocobo",
+          "name_key": "world.npc.sea_chocobo",
+          "location_id": "lower_level",
+          "unlock": "chocobo_treasures_completed",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [13, 14, 17, 18, 21, 27, 32, 13, 14, 17, 18, 21, 27, 32, 13, 14],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.chocobo"
+            }
+          }
+        },
+        {
+          "id": "sky_chocobo",
+          "name_key": "world.npc.sky_chocobo",
+          "location_id": "lower_level",
+          "unlock": "chocobo_treasures_completed",
+          "ai_level": 2,
+          "ai_level_status": "inferred",
+          "card_pool": [21, 25, 26, 27, 28, 29, 33, 37, 40, 46, 91, 21, 25, 26, 27, 28],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.chocobo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "memoria",
+      "name_key": "world.region.memoria",
+      "sprite_key": "maps/memoria.px",
+      "unlock": "memoria_entered",
+      "locations": [
+        {
+          "id": "stairs_of_time",
+          "name_key": "world.location.memoria.stairs_of_time"
+        },
+        {
+          "id": "recollection",
+          "name_key": "world.location.memoria.recollection"
+        },
+        {
+          "id": "lost_memory",
+          "name_key": "world.location.memoria.lost_memory"
+        },
+        {
+          "id": "time_warp",
+          "name_key": "world.location.memoria.time_warp"
+        },
+        {
+          "id": "stairs",
+          "name_key": "world.location.memoria.stairs"
+        }
+      ],
+      "npcs": [
+        {
+          "id": "master_phantom",
+          "name_key": "world.npc.master_phantom",
+          "location_id": "stairs_of_time",
+          "unlock": "memoria_stairs_of_time",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [53, 55, 69, 82, 53, 55, 69, 82, 53, 55, 69, 82, 53, 55, 69, 82],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.phantom"
+            }
+          }
+        },
+        {
+          "id": "defense_phantom",
+          "name_key": "world.npc.defense_phantom",
+          "location_id": "recollection",
+          "unlock": "memoria_recollection",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75],
+          "card_pool_status": "single_species_documented",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.phantom"
+            }
+          }
+        },
+        {
+          "id": "strong_phantom",
+          "name_key": "world.npc.strong_phantom",
+          "location_id": "lost_memory",
+          "unlock": "memoria_lost_memory",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [56, 58, 62, 60, 93, 68, 94, 95, 78, 73, 64, 57, 71, 63, 72, 75],
+          "card_pool_status": "published_slots",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.phantom"
+            }
+          }
+        },
+        {
+          "id": "rare_phantom",
+          "name_key": "world.npc.rare_phantom",
+          "location_id": "time_warp",
+          "unlock": "memoria_time_warp",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [55, 63, 72, 73, 75, 76, 78, 90, 91, 94, 95, 98, 99, 99, 99, 99],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.phantom"
+            }
+          }
+        },
+        {
+          "id": "dark_phantom",
+          "name_key": "world.npc.dark_phantom",
+          "location_id": "stairs",
+          "unlock": "memoria_stairs",
+          "ai_level": 3,
+          "ai_level_status": "inferred",
+          "card_pool": [74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 74, 54, 54, 54, 54],
+          "card_pool_status": "estimated_from_guide",
+          "dialogue": {
+            "challenge": {
+              "i18n_key": "world.dialogue.phantom"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

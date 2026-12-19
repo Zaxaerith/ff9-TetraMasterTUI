@@ -1,0 +1,17 @@
+Final Fantasy IX Tetra Master TUI (TMT) is an unofficial, non-commercial fan
+project. It is not affiliated with, endorsed by, or sponsored by Square Enix.
+Final Fantasy IX and Tetra Master are trademarks and properties of their
+respective rights holders.
+
+SPDX dual-track asset policy:
+- Original project code and original-tmt sprite assets are licensed under
+  GPL-3.0-only.
+- Adapted third-party sprites (adapted-ffrk and adapted-ff9-ps1) are not covered
+  by GPL-3.0-only. Each carries an unofficial fan-adaptation notice and its
+  provenance is recorded in assets/MANIFEST.toml. These assets can be removed
+  from source distributions when required.
+
+Third-party sprite acknowledgments (placeholder; complete per asset in the
+manifest before publishing adapted sprites):
+- Source, creator, and rights holder: [to be documented]
+- Reference page and original asset: [to be documented]

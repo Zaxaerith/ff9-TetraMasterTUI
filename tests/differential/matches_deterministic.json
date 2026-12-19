@@ -1,0 +1,1221 @@
+{
+  "schema_version": 1,
+  "setup_seeds": [
+    {
+      "seed": 0,
+      "raw": [
+        1144304738,
+        1416247,
+        958946056,
+        627933444
+      ],
+      "blocked": [
+        2,
+        3,
+        4,
+        6,
+        15
+      ],
+      "first": "Player"
+    },
+    {
+      "seed": 1,
+      "raw": [
+        2693262067,
+        11749833,
+        2265367787,
+        4213581821
+      ],
+      "blocked": [
+        0,
+        2,
+        3,
+        10,
+        13
+      ],
+      "first": "Opponent"
+    },
+    {
+      "seed": 42,
+      "raw": [
+        2581720956,
+        1925393290,
+        3661312704,
+        2876485805
+      ],
+      "blocked": [
+        2,
+        9,
+        12,
+        13,
+        14
+      ],
+      "first": "Opponent"
+    },
+    {
+      "seed": 4294967295,
+      "raw": [
+        3850105811,
+        813802916,
+        3073704848,
+        4054706436
+      ],
+      "blocked": [
+        0,
+        15
+      ],
+      "first": "Player"
+    },
+    {
+      "seed": 6,
+      "raw": [
+        2258064501,
+        10065456,
+        2848299567,
+        868282189
+      ],
+      "blocked": [],
+      "first": "Opponent"
+    },
+    {
+      "seed": 9,
+      "raw": [
+        853534204,
+        3655922532,
+        608880792,
+        3529053154
+      ],
+      "blocked": [
+        0
+      ],
+      "first": "Player"
+    },
+    {
+      "seed": 18,
+      "raw": [
+        1710092718,
+        2591577567,
+        2260338278,
+        854415194
+      ],
+      "blocked": [
+        5,
+        8,
+        10,
+        11
+      ],
+      "first": "Player"
+    },
+    {
+      "seed": 23,
+      "raw": [
+        398240814,
+        293397339,
+        2714900542,
+        1311982306
+      ],
+      "blocked": [
+        4,
+        11,
+        14
+      ],
+      "first": "Opponent"
+    },
+    {
+      "seed": 52,
+      "raw": [
+        919958197,
+        18517380,
+        1861510287,
+        3558567668
+      ],
+      "blocked": [
+        3,
+        5,
+        6,
+        12,
+        13,
+        14
+      ],
+      "first": "Player"
+    }
+  ],
+  "matches": [
+    {
+      "id": "draw",
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 0
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 3
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 13
+          }
+        }
+      ],
+      "score": [
+        5,
+        5
+      ],
+      "expected": "DrawRematch",
+      "prize_selection": null,
+      "prizes": []
+    },
+    {
+      "id": "prize_6_4",
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 0
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 3
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 13
+          }
+        }
+      ],
+      "score": [
+        6,
+        4
+      ],
+      "expected": {
+        "PrizePick": {
+          "winner": "Player",
+          "score": [
+            6,
+            4
+          ],
+          "eligible_positions": [
+            0
+          ]
+        }
+      },
+      "prize_selection": 0,
+      "prizes": [
+        5
+      ]
+    },
+    {
+      "id": "prize_7_3",
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 0
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 3
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 13
+          }
+        }
+      ],
+      "score": [
+        7,
+        3
+      ],
+      "expected": {
+        "PrizePick": {
+          "winner": "Player",
+          "score": [
+            7,
+            3
+          ],
+          "eligible_positions": [
+            0,
+            2
+          ]
+        }
+      },
+      "prize_selection": 0,
+      "prizes": [
+        5
+      ]
+    },
+    {
+      "id": "prize_8_2",
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 0
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 3
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 13
+          }
+        }
+      ],
+      "score": [
+        8,
+        2
+      ],
+      "expected": {
+        "PrizePick": {
+          "winner": "Player",
+          "score": [
+            8,
+            2
+          ],
+          "eligible_positions": [
+            0,
+            2,
+            4
+          ]
+        }
+      },
+      "prize_selection": 0,
+      "prizes": [
+        5
+      ]
+    },
+    {
+      "id": "prize_9_1",
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 0
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 3
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 13
+          }
+        }
+      ],
+      "score": [
+        9,
+        1
+      ],
+      "expected": {
+        "PrizePick": {
+          "winner": "Player",
+          "score": [
+            9,
+            1
+          ],
+          "eligible_positions": [
+            0,
+            2,
+            4,
+            8
+          ]
+        }
+      },
+      "prize_selection": 0,
+      "prizes": [
+        5
+      ]
+    },
+    {
+      "id": "perfect",
+      "seed": 42,
+      "first": "Opponent",
+      "blocked": [
+        6,
+        7,
+        10,
+        11,
+        14,
+        15
+      ],
+      "hands": [
+        [
+          {
+            "species_id": 0,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 1,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 2,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 3,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 4,
+            "arrows": 64,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ],
+        [
+          {
+            "species_id": 5,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 6,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 7,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 8,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          },
+          {
+            "species_id": 9,
+            "arrows": 0,
+            "atk": 0,
+            "pdef": 0,
+            "mdef": 0,
+            "card_type": "P"
+          }
+        ]
+      ],
+      "actions": [
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 0
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 0,
+            "pos": 1
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 2
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 1,
+            "pos": 3
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 4
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 2,
+            "pos": 5
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 8
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 3,
+            "pos": 9
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 12
+          }
+        },
+        {
+          "PlaceCard": {
+            "hand_slot": 4,
+            "pos": 13
+          }
+        }
+      ],
+      "score": [
+        10,
+        0
+      ],
+      "expected": {
+        "PerfectSweep": {
+          "winner": "Player"
+        }
+      },
+      "prize_selection": null,
+      "prizes": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ]
+}
