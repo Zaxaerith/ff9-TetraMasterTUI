@@ -1,16 +1,18 @@
-# Rust build output and local governance artifacts
+# Rust build outputs
 /target*/
-/AGENTS.md
-/specs/
-/docs/HANDOFF*.md
 
-# Local art conversion and overrides
+# Local read-only references, art scratch, and user overrides
+/local_ref/
 /local_art_scratch/
 /assets_override/
-/local_ref/
 /docs/media/card-conversion.md
 
-# Raw image and audio assets are never committed
+# Internal development & agent-collaboration docs (kept local only)
+/AGENTS.md
+/docs/*.md
+/docs/research/
+
+# Raw binary image, audio, and game ROM assets are never committed
 *.png
 *.apng
 *.jpg

@@ -4,6 +4,720 @@
 schema_version = 1
 
 [[sprites]]
+path = "assets/sprites/cards/001_goblin.px"
+slug = "001_goblin"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/002_fang.px"
+slug = "002_fang"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/003_skeleton.px"
+slug = "003_skeleton"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/004_flan.px"
+slug = "004_flan"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/005_zaghnol.px"
+slug = "005_zaghnol"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/006_lizard_man.px"
+slug = "006_lizard_man"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/007_zombie.px"
+slug = "007_zombie"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/008_bomb.px"
+slug = "008_bomb"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/009_ironite.px"
+slug = "009_ironite"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/010_sahagin.px"
+slug = "010_sahagin"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/011_yeti.px"
+slug = "011_yeti"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/012_mimic.px"
+slug = "012_mimic"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/013_wyerd.px"
+slug = "013_wyerd"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/014_mandragora.px"
+slug = "014_mandragora"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/015_crawler.px"
+slug = "015_crawler"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/016_sand_scorpion.px"
+slug = "016_sand_scorpion"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/017_nymph.px"
+slug = "017_nymph"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/018_sand_golem.px"
+slug = "018_sand_golem"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/019_zuu.px"
+slug = "019_zuu"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/020_dragonfly.px"
+slug = "020_dragonfly"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/021_carrion_worm.px"
+slug = "021_carrion_worm"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/022_cerberus.px"
+slug = "022_cerberus"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/023_antlion.px"
+slug = "023_antlion"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/024_cactuar.px"
+slug = "024_cactuar"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/025_gimme_cat.px"
+slug = "025_gimme_cat"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/026_ragtimer.px"
+slug = "026_ragtimer"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/027_hedgehog_pie.px"
+slug = "027_hedgehog_pie"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/028_ralvuimahgo.px"
+slug = "028_ralvuimahgo"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/029_ochu.px"
+slug = "029_ochu"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/030_troll.px"
+slug = "030_troll"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/031_blazer_beetle.px"
+slug = "031_blazer_beetle"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/032_abomination.px"
+slug = "032_abomination"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/033_zemzelett.px"
+slug = "033_zemzelett"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/034_stroper.px"
+slug = "034_stroper"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/035_tantarian.px"
+slug = "035_tantarian"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/036_grand_dragon.px"
+slug = "036_grand_dragon"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/037_feather_circle.px"
+slug = "037_feather_circle"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/038_hecteyes.px"
+slug = "038_hecteyes"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/039_ogre.px"
+slug = "039_ogre"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/040_armstrong.px"
+slug = "040_armstrong"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/041_ash.px"
+slug = "041_ash"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/042_wraith.px"
+slug = "042_wraith"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/043_gargoyle.px"
+slug = "043_gargoyle"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/044_vepal.px"
+slug = "044_vepal"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/045_grimlock.px"
+slug = "045_grimlock"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/046_tonberry.px"
+slug = "046_tonberry"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/047_veteran.px"
+slug = "047_veteran"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/048_garuda.px"
+slug = "048_garuda"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/049_malboro.px"
+slug = "049_malboro"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/050_mover.px"
+slug = "050_mover"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/051_abadon.px"
+slug = "051_abadon"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/052_behemoth.px"
+slug = "052_behemoth"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/053_iron_man.px"
+slug = "053_iron_man"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/054_nova_dragon.px"
+slug = "054_nova_dragon"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/055_ozma.px"
+slug = "055_ozma"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/056_hades.px"
+slug = "056_hades"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/057_holy.px"
+slug = "057_holy"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/058_meteor.px"
+slug = "058_meteor"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/059_flare.px"
+slug = "059_flare"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/060_shiva.px"
+slug = "060_shiva"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/061_ifrit.px"
+slug = "061_ifrit"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/062_ramuh.px"
+slug = "062_ramuh"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/063_atomos.px"
+slug = "063_atomos"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/064_odin.px"
+slug = "064_odin"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/065_leviathan.px"
+slug = "065_leviathan"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/066_bahamut.px"
+slug = "066_bahamut"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/067_ark.px"
+slug = "067_ark"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/068_fenrir.px"
+slug = "068_fenrir"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/069_madeen.px"
+slug = "069_madeen"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/070_alexander.px"
+slug = "070_alexander"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/071_excalibur_ii.px"
+slug = "071_excalibur_ii"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/072_ultima_weapon.px"
+slug = "072_ultima_weapon"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/073_masamune.px"
+slug = "073_masamune"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/074_elixir.px"
+slug = "074_elixir"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/075_dark_matter.px"
+slug = "075_dark_matter"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/076_ribbon.px"
+slug = "076_ribbon"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/077_tiger_racket.px"
+slug = "077_tiger_racket"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/078_save_the_queen.px"
+slug = "078_save_the_queen"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/079_genji.px"
+slug = "079_genji"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/080_mythril_sword.px"
+slug = "080_mythril_sword"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/081_blue_narciss.px"
+slug = "081_blue_narciss"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/082_hilda_garde_3.px"
+slug = "082_hilda_garde_3"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/083_invincible.px"
+slug = "083_invincible"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/084_cargo_ship.px"
+slug = "084_cargo_ship"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/085_hilda_garde_1.px"
+slug = "085_hilda_garde_1"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/086_red_rose.px"
+slug = "086_red_rose"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/087_theater_ship.px"
+slug = "087_theater_ship"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/088_viltgance.px"
+slug = "088_viltgance"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/089_chocobo.px"
+slug = "089_chocobo"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/090_fat_chocobo.px"
+slug = "090_fat_chocobo"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/091_mog.px"
+slug = "091_mog"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/092_frog.px"
+slug = "092_frog"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/093_oglop.px"
+slug = "093_oglop"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/094_alexandria.px"
+slug = "094_alexandria"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/095_lindblum.px"
+slug = "095_lindblum"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/096_two_moons.px"
+slug = "096_two_moons"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/097_gargant.px"
+slug = "097_gargant"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/098_namingway.px"
+slug = "098_namingway"
+source = "adapted-ffrk"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/099_boco.px"
+slug = "099_boco"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/cards/100_airship.px"
+slug = "100_airship"
+source = "adapted-ff9-ps1"
+category = "cards"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/maps/ff9_world.px"
+slug = "ff9_world"
+source = "adapted-ff9-ps1"
+category = "maps"
+dimensions = ["160x90", "96x54"]
+
+[[sprites]]
+path = "assets/sprites/maps/ff9_world_fallback.px"
+slug = "ff9_world_fallback"
+source = "original-tmt"
+category = "maps"
+dimensions = ["160x90", "96x54"]
+
+[[sprites]]
 path = "assets/sprites/ui/block.px"
 slug = "block"
 source = "original-tmt"
@@ -13,6 +727,62 @@ dimensions = ["32x40", "16x20"]
 [[sprites]]
 path = "assets/sprites/ui/card_back.px"
 slug = "card_back"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/coin_enemy.px"
+slug = "coin_enemy"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/coin_player.px"
+slug = "coin_player"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/fallback_airship.px"
+slug = "fallback_airship"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/fallback_monster.px"
+slug = "fallback_monster"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/fallback_summon.px"
+slug = "fallback_summon"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/fallback_weapon.px"
+slug = "fallback_weapon"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/title_crest.px"
+slug = "title_crest"
+source = "original-tmt"
+category = "ui"
+dimensions = ["32x40", "16x20"]
+
+[[sprites]]
+path = "assets/sprites/ui/treno_trophy.px"
+slug = "treno_trophy"
 source = "original-tmt"
 category = "ui"
 dimensions = ["32x40", "16x20"]

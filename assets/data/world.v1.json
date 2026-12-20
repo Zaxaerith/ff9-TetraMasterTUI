@@ -330,6 +330,12 @@
   "regions": [
     {
       "id": "alexandria",
+      "map_anchor": {
+        "x160": 134,
+        "y90": 60,
+        "x96": 80,
+        "y54": 36
+      },
       "name_key": "world.region.alexandria",
       "sprite_key": "maps/alexandria.px",
       "unlock": "alexandria_start",
@@ -456,6 +462,12 @@
     },
     {
       "id": "dali",
+      "map_anchor": {
+        "x160": 108,
+        "y90": 65,
+        "x96": 65,
+        "y54": 39
+      },
       "name_key": "world.region.dali",
       "sprite_key": "maps/dali.px",
       "unlock": "dali_arrival",
@@ -537,6 +549,12 @@
     },
     {
       "id": "observatory_mountain",
+      "map_anchor": {
+        "x160": 111,
+        "y90": 64,
+        "x96": 67,
+        "y54": 38
+      },
       "name_key": "world.region.observatory_mountain",
       "sprite_key": "maps/observatory_mountain.px",
       "unlock": "dali_arrival",
@@ -567,6 +585,12 @@
     },
     {
       "id": "lindblum",
+      "map_anchor": {
+        "x160": 76,
+        "y90": 78,
+        "x96": 45,
+        "y54": 47
+      },
       "name_key": "world.region.lindblum",
       "sprite_key": "maps/lindblum.px",
       "unlock": "lindblum_arrival",
@@ -695,6 +719,12 @@
     },
     {
       "id": "south_gate",
+      "map_anchor": {
+        "x160": 114,
+        "y90": 71,
+        "x96": 68,
+        "y54": 43
+      },
       "name_key": "world.region.south_gate",
       "sprite_key": "maps/south_gate.px",
       "unlock": "south_gate_open",
@@ -724,6 +754,12 @@
     },
     {
       "id": "treno",
+      "map_anchor": {
+        "x160": 124,
+        "y90": 78,
+        "x96": 74,
+        "y54": 47
+      },
       "name_key": "world.region.treno",
       "sprite_key": "maps/treno.px",
       "unlock": "treno_first_visit",
@@ -1066,6 +1102,12 @@
     },
     {
       "id": "cleyra",
+      "map_anchor": {
+        "x160": 86,
+        "y90": 59,
+        "x96": 52,
+        "y54": 35
+      },
       "name_key": "world.region.cleyra",
       "sprite_key": "maps/cleyra.px",
       "unlock": "cleyra_arrival",
@@ -1111,6 +1153,12 @@
     },
     {
       "id": "fossil_roo",
+      "map_anchor": {
+        "x160": 101,
+        "y90": 36,
+        "x96": 61,
+        "y54": 22
+      },
       "name_key": "world.region.fossil_roo",
       "sprite_key": "maps/fossil_roo.px",
       "unlock": "fossil_roo_entered",
@@ -1140,6 +1188,12 @@
     },
     {
       "id": "conde_petie",
+      "map_anchor": {
+        "x160": 101,
+        "y90": 33,
+        "x96": 61,
+        "y54": 19
+      },
       "name_key": "world.region.conde_petie",
       "sprite_key": "maps/conde_petie.px",
       "unlock": "conde_petie_arrival",
@@ -1211,6 +1265,12 @@
     },
     {
       "id": "black_mage_village",
+      "map_anchor": {
+        "x160": 106,
+        "y90": 36,
+        "x96": 64,
+        "y54": 21
+      },
       "name_key": "world.region.black_mage_village",
       "sprite_key": "maps/black_mage_village.px",
       "unlock": "black_mage_village_arrival",
@@ -1446,6 +1506,12 @@
     },
     {
       "id": "madain_sari",
+      "map_anchor": {
+        "x160": 108,
+        "y90": 23,
+        "x96": 64,
+        "y54": 14
+      },
       "name_key": "world.region.madain_sari",
       "sprite_key": "maps/madain_sari.px",
       "unlock": "madain_sari_arrival",
@@ -1475,6 +1541,12 @@
     },
     {
       "id": "daguerreo",
+      "map_anchor": {
+        "x160": 18,
+        "y90": 66,
+        "x96": 11,
+        "y54": 40
+      },
       "name_key": "world.region.daguerreo",
       "sprite_key": "maps/daguerreo.px",
       "unlock": "daguerreo_arrival",
@@ -1607,6 +1679,12 @@
     },
     {
       "id": "chocobo_paradise",
+      "map_anchor": {
+        "x160": 6,
+        "y90": 3,
+        "x96": 3,
+        "y54": 2
+      },
       "name_key": "world.region.chocobo_paradise",
       "sprite_key": "maps/chocobo_paradise.px",
       "unlock": "chocobo_paradise_entered",
@@ -1704,6 +1782,12 @@
     },
     {
       "id": "memoria",
+      "map_anchor": {
+        "x160": 87,
+        "y90": 26,
+        "x96": 52,
+        "y54": 16
+      },
       "name_key": "world.region.memoria",
       "sprite_key": "maps/memoria.px",
       "unlock": "memoria_entered",

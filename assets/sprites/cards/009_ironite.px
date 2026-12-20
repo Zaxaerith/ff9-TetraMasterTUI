@@ -1,0 +1,95 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/playstation/finalfantasy9/asset/59144/page-1/
+# Original asset: ff9_original/Tetra_Master_59144.png; crop: (424, 8, 471, 64)
+format: px3
+id: 8
+slug: 009_ironite
+source: adapted-ff9-ps1
+style: pixel art
+---palette---
+A=#402030
+B=#301820
+C=#804850
+D=#502840
+E=#281820
+F=#281018
+G=#482838
+H=#583848
+I=#503040
+J=#D0A890
+K=#381828
+L=#A86870
+M=#986868
+N=#703838
+O=#805050
+P=#705858
+Q=#301828
+R=#C89070
+S=#683840
+T=#503030
+U=#C898A0
+V=#804040
+W=#A0A0A0
+X=#B07878
+---32x40---
+................................
+......................HHHGEPSII.
+....P.....PM..........IHGABMHDG.
+....P.....PM..........SHAQGPHDE.
+....PM....PWM........MTHKBHPHBG.
+.....MW...PXW...R....PDHEGPAACD.
+.....MWW...PWW..R....HDGBHAFCDG.
+.....HWWW..HXWW.JR...DDKDDFGAGI.
+.....HMWW...HWWLJR..PGGEIBGSGDD.
+..RJJWWPMWW.HXMXJWR.AQQAADKGHHP.
+.W.XRRRUUWULXXUXLJRIQFAKDAHHPHG.
+.IW.RRRXXMOUXUUUCJXFBAKQGCCHABE.
+.FGWJJRXXMMOUUUUJCCMFKQAHHKEBBQ.
+.FFFMJJRRUUUUUUUULVWLUMFKAAGDIH.
+.UUXURJJJOMUUTTCJLCJCNUMBADIDIT.
+..LXNNMXXNETXWCVUULCUXNUBKDBDHH.
+...XMOONNUNTAALVUUUFFFIOOLUUCO..
+...MCITLXVNTAAAACXUGFFFFTNMMMO..
+..DBFFHNONXVTAAATSTTKEBEFFFAMHH.
+.SHFFQDNCVXLSAAAATT...GFFFFFHPP.
+.HBFF...MOVLVSSST......PGABEBEK.
+..FEE....CCOLVNOO.......HGAEAAB.
+...EBI....NNXOOO........GDGKKQ..
+...EBA.....NVOVC........AHDGBB..
+..FQKDA.....NOVNO.......KSHDFG..
+.FPBFDDH....NVVVONO.....DHHIF...
+.....FKGP..MVOLNMOCCMMXXFGHHH...
+........KM..COLVOOMLMMMMLUHF....
+.........FP.CTTNOOMMMMMLOMUF....
+.........MVMMSNOSOOO..XLMMUK....
+........XLXLLOTNTOCC...XLXJH....
+......XLLUXCNVCTVKCN....VMMM....
+......XOMU...NVTVCIN....VVOL....
+......XOMX....NNOONT....LNM.....
+.......LMX.....NMCNN....ONO.....
+.CM....XMX......NOCN....COO.....
+.OULMWWWNML.....NCCN....LMTP....
+.UURLXLXMNC.....NCO.....OCOT....
+................................
+................................
+---16x20---
+................
+...........HHPI.
+...........HAPD.
+...M..W.R..HEAC.
+...HW.HWJ.PEISD.
+.WXRUWXULRQKDHH.
+.FWJXMUUJCFAHEB.
+.UXRJOUTJCCMBII.
+..XONUALUUFOOUO.
+.SFQCVSAAT.FFFP.
+.HF.MOVST..PGEE.
+..EA..VV....AGB.
+.FBD..NVOO..DI..
+....KMCLOMMMLF..
+.....MMNSO.LMK..
+....LUNCVC..VM..
+....MX..MN..O...
+.OLWNM..NC..LP..
+................
+................

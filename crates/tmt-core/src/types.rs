@@ -128,7 +128,7 @@ impl Arrows {
 
 /// Displayed battle start values, with raw zero normalized to one.
 /// An extremum can be observed without identifying its contributing stat.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct StatReveals {
     pub atk: Option<u8>,
     pub pdef: Option<u8>,

@@ -1,17 +1,36 @@
-Final Fantasy IX Tetra Master TUI (TMT) is an unofficial, non-commercial fan
-project. It is not affiliated with, endorsed by, or sponsored by Square Enix.
-Final Fantasy IX and Tetra Master are trademarks and properties of their
-respective rights holders.
+FF9 Tetra Master TUI (TMT) is an unofficial, non-commercial fan project. It is
+not affiliated with, endorsed by, or sponsored by Square Enix or DeNA. Final
+Fantasy IX, Final Fantasy Record Keeper, and Tetra Master are trademarks and
+properties of their respective rights holders.
 
-SPDX dual-track asset policy:
-- Original project code and original-tmt sprite assets are licensed under
-  GPL-3.0-only.
-- Adapted third-party sprites (adapted-ffrk and adapted-ff9-ps1) are not covered
-  by GPL-3.0-only. Each carries an unofficial fan-adaptation notice and its
-  provenance is recorded in assets/MANIFEST.toml. These assets can be removed
-  from source distributions when required.
+## Original project code
 
-Third-party sprite acknowledgments (placeholder; complete per asset in the
-manifest before publishing adapted sprites):
-- Source, creator, and rights holder: [to be documented]
-- Reference page and original asset: [to be documented]
+Original TMT source code and assets identified as `source: original-tmt` are
+licensed under GPL-3.0-only. See LICENSE for the complete license terms.
+
+## ADR-014: adapted sprite assets
+
+The sprite collection uses a separate provenance and licensing track:
+
+- The 101 adapted sprites (100 card sprites and the Gaia world map
+  `assets/sprites/maps/ff9_world.px`) are fan-made adaptations of visual
+  material from Final Fantasy Record Keeper (FFRK) and the PlayStation release
+  of Final Fantasy IX. Their sources are individually identified as
+  `adapted-ffrk` or `adapted-ff9-ps1` in assets/MANIFEST.toml.
+- Adapted sprites are not covered by the project's GPL-3.0-only license.
+  Their underlying material remains the property of its respective rights
+  holders. Each adapted `.px` file carries an unofficial fan-adaptation notice;
+  no endorsement or grant of rights is implied.
+- Original TMT sprites (11 `.px` v3 files, including the fallback Gaia map
+  `ff9_world_fallback.px`, title crest, 4 category fallback card faces, and UI
+  sprites) are marked `original-tmt` and are covered by GPL-3.0-only. The
+  manifest records each sprite's source and dimensions.
+- Adapted sprites can be excluded from a source or distribution tree to respond
+  to a rights-holder request. The TUI build script recursively embeds available
+  `.px` assets and remains compatible with a DMCA-stripped tree, including
+  when no sprites remain.
+
+Acknowledgment: Final Fantasy Record Keeper and Final Fantasy IX are works of
+their respective rights holders, including DeNA and Square Enix for FFRK, and
+Square Enix for Final Fantasy IX. TMT is an independent fan project and does
+not claim ownership of or affiliation with those works.

@@ -1,0 +1,95 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/playstation/finalfantasy9/asset/59144/page-1/
+# Original asset: ff9_original/Tetra_Master_59144.png; crop: (480, 134, 518, 181)
+format: px3
+id: 35
+slug: 036_grand_dragon
+source: adapted-ff9-ps1
+style: pixel art
+---palette---
+A=#080000
+B=#481810
+C=#081818
+D=#000808
+E=#182820
+F=#001010
+G=#481010
+H=#381018
+I=#203028
+J=#404838
+K=#306040
+L=#102020
+M=#581818
+N=#204030
+O=#401010
+P=#501018
+Q=#301010
+R=#585838
+S=#180000
+T=#184028
+U=#101818
+V=#184838
+W=#287040
+X=#704020
+---32x40---
+................................
+..GGOHQEHII.................RJS.
+.OGBGGGGMGGOQ.RW...........RRER.
+.HBPBPGGGBJWWRJW...........RRJR.
+.MMPMMGIKWWNIRNC....R.....RRJRN.
+.MRKWWKTLUQPMRENRRRR...RJJRRJIB.
+.WWWKIHQQOMXNRIARRJ...RJ..RURBQ.
+.JHHOPMMMXXNCRLLRJ...RRJ..REKQB.
+.HOGPBMMXXVNBWTRRRRRRRJ...RIRHH.
+.GOOBMXXJHQQQRRIBLAH.......R..J.
+.MMMGMXJHHHQWWWVUJRM..........R.
+..XMMXBHBHHGWRXQFBRX............
+..RGXBQHQHHOOXSXWDXXR...........
+.RXXQMBBBBMMPLLLHMVL..........R.
+.XMQBBBBMMHQONTWXMWQ.........RK.
+..OPMBBGMHHHGTTRXIWX.........KI.
+...MXRXMX...GXXXWTRR........KL..
+............BENWVAQR......RWIQ..
+.........WIXXINXHXXS..RRRKWWEHM.
+........XEXRXXXXWRXRJJXMJWWKBBX.
+......XXJKXXXXECWWWRWESEIEINRMX.
+......RXKIXXXLIFXWWKWIQQNNWEWKX.
+......XBVCXXXVECXKNNKBMHHWNAIV..
+......RVWAIXMNLFXKVNIXXXKWAFIL..
+.......WWVUXXICUXTWWECFNWDLFDLL.
+.......KWNDXXBCUXWWWEINKKALFFLD.
+.......RIEDUXQQCKWWWNKWKNFFFCFD.
+.......AINICIBXBASWKUEEENEEECAA.
+.......RWNLFEHXXKWWJNKEIIINNADD.
+......RRJCCCDBHBWKNLKKEKEIICDDD.
+.....RWWEADDFBEWKNKFNEJWCCCDDDH.
+....KJTF...RJWWKNIVWAFFFCEECJ...
+...KWWC...RRRJVRUXHERCLFDEEEJ...
+.KKWKTR...RRIJRRUSXRRAAA.IEE....
+.RNKWR...RRJRFRR.RRRSBR.RDNA....
+.RRRR.......R.........RDWNLT....
+.RRRJ................RRARFCE....
+.RRJJ................RRIJCRA....
+................................
+................................
+---16x20---
+................
+..GHHI........J.
+.HPPGBWJ.....RJ.
+.MKWLUMERR.RJRI.
+.HGBXXBTRRR..IH.
+.MMMHHWWUR......
+..GBQHOSWXR.....
+.XQBMMOTXW....R.
+..MRX.GXWR....L.
+....XEXXWXJMJKB.
+....JKXEWWWEINM.
+....WAMLXVIXKFL.
+....WNXCXWEKKFL.
+....INIXAWUENEA.
+....JCDHWNKKECD.
+...J..JWNVAFCC..
+.RKR.RRR.RS.RA..
+.RR........ARE..
+................
+................

@@ -28,7 +28,7 @@ pub fn blocked_count(roll: u8) -> usize {
         .expect("block weights sum to 100")
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct PlacedCard {
     pub card: CardInstance,
     pub origin: CardOrigin,
@@ -37,7 +37,7 @@ pub struct PlacedCard {
     pub reveals: StatReveals,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum Cell {
     Empty,
     Blocked,
@@ -53,7 +53,7 @@ impl Cell {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum MatchOutcome {
     PrizePick {
         winner: Owner,
@@ -75,7 +75,7 @@ impl MatchOutcome {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum MatchPhase {
     PlaceCard,
     SelectBattleTarget {
@@ -122,7 +122,7 @@ pub enum MatchError {
     InvalidState,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct MatchState {
     board: Board,
     hands: [Hand; 2],
@@ -131,6 +131,28 @@ pub struct MatchState {
     phase: MatchPhase,
     move_index: u8,
     rng: Mulberry32,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    symmetric_target_selection: bool,
+}
+
+pub(crate) type BattleResolver<'a> =
+    dyn FnMut(&mut Mulberry32, u8, u8, CardInstance, CardInstance) -> (BattleEvent, CardType) + 'a;
+
+fn random_battle(
+    rng: &mut Mulberry32,
+    attacker_pos: u8,
+    defender_pos: u8,
+    attacker: CardInstance,
+    defender: CardInstance,
+) -> (BattleEvent, CardType) {
+    let event = roll_battle(rng, attacker_pos, defender_pos, attacker, defender);
+    let mut winner = if event.attacker_won {
+        attacker
+    } else {
+        defender
+    };
+    upgrade_card_type(&mut winner, rng);
+    (event, winner.card_type)
 }
 
 impl MatchState {
@@ -185,6 +207,45 @@ impl MatchState {
         Ok(Self::from_setup(board, hands, first, Mulberry32::new(seed)))
     }
 
+    /// Start at an authored position after any earlier placement has resolved.
+    pub fn from_position(
+        seed: u32,
+        board: Board,
+        hands: [Hand; 2],
+        turn: Owner,
+    ) -> Result<Self, MatchError> {
+        let mut original_types = hands.map(|hand| hand.map(|card| card.map(|card| card.card_type)));
+        let mut move_index = 0;
+        for placed in board.iter().filter_map(|cell| cell.occupied()) {
+            let original = original_types[placed.origin.owner.index()]
+                .get_mut(usize::from(placed.origin.hand_slot))
+                .ok_or(MatchError::InvalidState)?;
+            if original.replace(placed.card.card_type).is_some() {
+                return Err(MatchError::InvalidState);
+            }
+            move_index += 1;
+        }
+        if original_types.iter().flatten().any(Option::is_none) {
+            return Err(MatchError::InvalidState);
+        }
+        let mut state = Self {
+            board,
+            hands,
+            original_types: original_types
+                .map(|hand| hand.map(|card_type| card_type.expect("complete original hand"))),
+            turn,
+            phase: MatchPhase::PlaceCard,
+            move_index,
+            rng: Mulberry32::new(seed),
+            symmetric_target_selection: false,
+        };
+        if move_index == (HAND_SIZE * 2) as u8 {
+            state.phase = MatchPhase::Finished(state.outcome());
+        }
+        state.validate()?;
+        Ok(state)
+    }
+
     fn from_setup(
         board: Board,
         hands: [[CardInstance; HAND_SIZE]; 2],
@@ -199,7 +260,21 @@ impl MatchState {
             phase: MatchPhase::PlaceCard,
             move_index: 0,
             rng,
+            symmetric_target_selection: false,
         }
+    }
+
+    pub const fn symmetric_target_selection(&self) -> bool {
+        self.symmetric_target_selection
+    }
+
+    pub fn set_symmetric_target_selection(&mut self, enabled: bool) {
+        self.symmetric_target_selection = enabled;
+    }
+
+    pub const fn with_symmetric_target_selection(mut self, enabled: bool) -> Self {
+        self.symmetric_target_selection = enabled;
+        self
     }
 
     pub const fn board(&self) -> &Board {
@@ -237,15 +312,34 @@ impl MatchState {
     }
 
     pub fn apply_action(&mut self, action: MoveAction) -> Result<Vec<MatchEvent>, MatchError> {
+        self.apply_action_with(action, &mut random_battle)
+    }
+
+    pub(crate) fn apply_action_with(
+        &mut self,
+        action: MoveAction,
+        resolver: &mut BattleResolver<'_>,
+    ) -> Result<Vec<MatchEvent>, MatchError> {
         match action {
-            MoveAction::PlaceCard { hand_slot, pos } => self.place_card(hand_slot, pos),
+            MoveAction::PlaceCard { hand_slot, pos } => {
+                self.place_card_with(hand_slot, pos, resolver)
+            }
             MoveAction::SelectBattleTarget { defender_pos } => {
-                self.select_battle_target(defender_pos)
+                self.select_battle_target_with(defender_pos, resolver)
             }
         }
     }
 
     pub fn place_card(&mut self, hand_slot: u8, pos: u8) -> Result<Vec<MatchEvent>, MatchError> {
+        self.place_card_with(hand_slot, pos, &mut random_battle)
+    }
+
+    fn place_card_with(
+        &mut self,
+        hand_slot: u8,
+        pos: u8,
+        resolver: &mut BattleResolver<'_>,
+    ) -> Result<Vec<MatchEvent>, MatchError> {
         if self.phase != MatchPhase::PlaceCard {
             return Err(MatchError::WrongPhase);
         }
@@ -268,13 +362,21 @@ impl MatchState {
         });
         self.move_index += 1;
         let mut events = Vec::new();
-        self.continue_attacks(pos, &mut events);
+        self.continue_attacks(pos, &mut events, resolver);
         Ok(events)
     }
 
     pub fn select_battle_target(
         &mut self,
         defender_pos: u8,
+    ) -> Result<Vec<MatchEvent>, MatchError> {
+        self.select_battle_target_with(defender_pos, &mut random_battle)
+    }
+
+    fn select_battle_target_with(
+        &mut self,
+        defender_pos: u8,
+        resolver: &mut BattleResolver<'_>,
     ) -> Result<Vec<MatchEvent>, MatchError> {
         let MatchPhase::SelectBattleTarget {
             attacker_pos,
@@ -288,8 +390,8 @@ impl MatchState {
         }
         let attacker_pos = *attacker_pos;
         let mut events = Vec::new();
-        if self.resolve_battle(attacker_pos, defender_pos, &mut events) {
-            self.continue_attacks(attacker_pos, &mut events);
+        if self.resolve_battle(attacker_pos, defender_pos, &mut events, resolver) {
+            self.continue_attacks(attacker_pos, &mut events, resolver);
         } else {
             self.finish_turn();
         }
@@ -315,7 +417,12 @@ impl MatchState {
         (contested, uncontested)
     }
 
-    fn continue_attacks(&mut self, attacker_pos: u8, events: &mut Vec<MatchEvent>) {
+    fn continue_attacks(
+        &mut self,
+        attacker_pos: u8,
+        events: &mut Vec<MatchEvent>,
+        resolver: &mut BattleResolver<'_>,
+    ) {
         loop {
             let (contested, uncontested) = self.targets(attacker_pos);
             if contested.is_empty() {
@@ -325,7 +432,9 @@ impl MatchState {
                 self.finish_turn();
                 return;
             }
-            if contested.len() > 1 && self.turn == Owner::Player {
+            if contested.len() > 1
+                && (self.symmetric_target_selection || self.turn == Owner::Player)
+            {
                 self.phase = MatchPhase::SelectBattleTarget {
                     attacker_pos,
                     pending_targets: contested,
@@ -334,7 +443,7 @@ impl MatchState {
             }
             // The original opponent selects the last eligible arrow in scan order.
             let defender_pos = *contested.last().expect("at least one battle target");
-            if !self.resolve_battle(attacker_pos, defender_pos, events) {
+            if !self.resolve_battle(attacker_pos, defender_pos, events, resolver) {
                 self.finish_turn();
                 return;
             }
@@ -346,10 +455,11 @@ impl MatchState {
         attacker_pos: u8,
         defender_pos: u8,
         events: &mut Vec<MatchEvent>,
+        resolver: &mut BattleResolver<'_>,
     ) -> bool {
         let attacker = self.placed(attacker_pos);
         let defender = self.placed(defender_pos);
-        let event = roll_battle(
+        let (event, winning_type) = resolver(
             &mut self.rng,
             attacker_pos,
             defender_pos,
@@ -363,17 +473,15 @@ impl MatchState {
         } else {
             (defender_pos, attacker_pos)
         };
-        let mut winner_card = self.placed(winner_pos).card;
-        let from = winner_card.card_type;
-        upgrade_card_type(&mut winner_card, &mut self.rng);
         let winner = self.placed_mut(winner_pos);
+        let from = winner.card.card_type;
         winner.battle_won = true;
-        winner.card = winner_card;
-        if from != winner_card.card_type {
+        winner.card.card_type = winning_type;
+        if from != winning_type {
             events.push(MatchEvent::TypeUpgrade {
                 pos: winner_pos,
                 from,
-                to: winner_card.card_type,
+                to: winning_type,
             });
         }
         let loser = self.placed(loser_pos);
@@ -507,8 +615,10 @@ impl MatchState {
         }
         let hands = Owner::ALL.map(|owner| self.current_hand(owner));
         let original_types = self.original_types;
+        let symmetric_target_selection = self.symmetric_target_selection;
         *self = Self::setup(self.rng, hands);
         self.original_types = original_types;
+        self.symmetric_target_selection = symmetric_target_selection;
         Ok(())
     }
 
@@ -580,7 +690,7 @@ impl MatchState {
             MatchPhase::SelectBattleTarget {
                 attacker_pos,
                 pending_targets,
-            } if self.turn == Owner::Player
+            } if (self.symmetric_target_selection || self.turn == Owner::Player)
                 && self
                     .board
                     .get(usize::from(*attacker_pos))
@@ -628,5 +738,135 @@ pub(crate) fn legal_moves(
             .map(|&defender_pos| MoveAction::SelectBattleTarget { defender_pos })
             .collect(),
         MatchPhase::Finished(_) => Vec::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::tmpos::TMPos;
+    use crate::types::Arrows;
+
+    fn test_card(species_id: u8, arrows: u8, atk: u8, pdef: u8, mdef: u8) -> CardInstance {
+        CardInstance {
+            species_id,
+            arrows: Arrows(arrows),
+            card_type: CardType::P,
+            atk,
+            pdef,
+            mdef,
+        }
+    }
+
+    fn opponent_two_target_hands() -> [[CardInstance; HAND_SIZE]; 2] {
+        // Player cards at pos 1 (South arrow = bit 4 -> 0x10) and pos 4 (East arrow = bit 2 -> 0x04).
+        // Opponent card at pos 5 has N (bit 0 = 0x01) + W (bit 6 = 0x40) = 0x41.
+        let filler = test_card(0, 0, 1, 1, 1);
+        let mut player = [filler; HAND_SIZE];
+        player[0] = test_card(1, 0x10, 1, 1, 1);
+        player[1] = test_card(2, 0x04, 1, 1, 1);
+        let mut opponent = [filler; HAND_SIZE];
+        opponent[0] = test_card(3, 0, 1, 1, 1);
+        opponent[1] = test_card(4, 0x41, 255, 255, 255);
+        [player, opponent]
+    }
+
+    #[test]
+    fn default_ps1_mode_auto_resolves_opponent_multi_targets() {
+        let mut state =
+            MatchState::with_layout(7, opponent_two_target_hands(), &[], Owner::Player).unwrap();
+        assert!(!state.symmetric_target_selection());
+        state.place_card(0, 1).unwrap();
+        state.place_card(0, 15).unwrap();
+        state.place_card(1, 4).unwrap();
+        let events = state.place_card(1, 5).unwrap();
+        assert_eq!(state.phase(), &MatchPhase::PlaceCard);
+        assert_eq!(state.turn(), Owner::Player);
+        // PS1 scan order for N(0x01) then W(0x40) gives contested = [1, 4]; opponent auto-picks last (4) first.
+        let first_battle = events
+            .iter()
+            .find_map(|event| match event {
+                MatchEvent::Battle(battle) => Some(battle),
+                _ => None,
+            })
+            .expect("opponent battle");
+        assert_eq!(first_battle.defender_pos, 4);
+
+        let encoded = TMPos::from_match_state(&state).to_string();
+        assert!(!encoded.contains("symmetric_target_selection"));
+        assert_eq!(
+            TMPos::parse(&encoded).unwrap().into_match_state().unwrap(),
+            state
+        );
+    }
+
+    #[test]
+    fn symmetric_mode_allows_opponent_target_selection_and_round_trips() {
+        let mut state = MatchState::with_layout(7, opponent_two_target_hands(), &[], Owner::Player)
+            .unwrap()
+            .with_symmetric_target_selection(true);
+        assert!(state.symmetric_target_selection());
+        state.place_card(0, 1).unwrap();
+        state.place_card(0, 15).unwrap();
+        state.place_card(1, 4).unwrap();
+        let events = state.place_card(1, 5).unwrap();
+        assert!(events.is_empty());
+        assert_eq!(state.turn(), Owner::Opponent);
+        assert_eq!(
+            state.phase(),
+            &MatchPhase::SelectBattleTarget {
+                attacker_pos: 5,
+                pending_targets: vec![1, 4],
+            }
+        );
+        assert_eq!(
+            state.legal_moves(),
+            vec![
+                MoveAction::SelectBattleTarget { defender_pos: 1 },
+                MoveAction::SelectBattleTarget { defender_pos: 4 },
+            ]
+        );
+        assert_eq!(
+            state.bot_view(Owner::Opponent).legal_moves(),
+            state.legal_moves()
+        );
+        assert!(state.bot_view(Owner::Player).legal_moves().is_empty());
+
+        let encoded = TMPos::from_match_state(&state).to_string();
+        assert!(encoded.contains("\"symmetric_target_selection\":true"));
+        let decoded = TMPos::parse(&encoded).unwrap().into_match_state().unwrap();
+        assert_eq!(decoded, state);
+
+        // Opponent chooses the first target (pos 1) instead of PS1's default last target (pos 4).
+        let events = state.select_battle_target(1).unwrap();
+        let first_battle = events
+            .iter()
+            .find_map(|event| match event {
+                MatchEvent::Battle(battle) => Some(battle),
+                _ => None,
+            })
+            .expect("selected battle");
+        assert_eq!(first_battle.defender_pos, 1);
+        assert_eq!(state.phase(), &MatchPhase::PlaceCard);
+        assert_eq!(state.turn(), Owner::Player);
+    }
+
+    #[test]
+    fn symmetric_setting_persists_across_rematch() {
+        let filler = test_card(0, 0, 1, 1, 1);
+        let hands = [[filler; HAND_SIZE]; 2];
+        let mut state = MatchState::with_layout(11, hands, &[], Owner::Player).unwrap();
+        state.set_symmetric_target_selection(true);
+        assert!(state.symmetric_target_selection());
+        for i in 0..HAND_SIZE {
+            state.place_card(i as u8, (i * 2) as u8).unwrap();
+            state.place_card(i as u8, (i * 2 + 1) as u8).unwrap();
+        }
+        assert_eq!(
+            state.phase(),
+            &MatchPhase::Finished(MatchOutcome::DrawRematch)
+        );
+        state.rematch().unwrap();
+        assert!(state.symmetric_target_selection());
     }
 }

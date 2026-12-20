@@ -6,10 +6,11 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 fn collect_px_files(dir: &Path, out: &mut Vec<PathBuf>) {
-    let Ok(entries) = fs::read_dir(dir) else {
+    if !dir.try_exists().expect("check sprite directory") {
         return;
-    };
-    for entry in entries.flatten() {
+    }
+    for entry in fs::read_dir(dir).expect("read sprite directory") {
+        let entry = entry.expect("read sprite entry");
         let path = entry.path();
         if path.is_dir() {
             collect_px_files(&path, out);
@@ -28,7 +29,9 @@ fn main() {
     collect_px_files(&sprites_root, &mut files);
     files.sort();
 
-    let mut generated = String::from("pub const EMBEDDED_PX3: &[(&str, &str)] = &[\n");
+    let mut generated = String::from(
+        "// SPDX-License-Identifier: GPL-3.0-only\npub const EMBEDDED_PX3: &[(&str, &str)] = &[\n",
+    );
     for path in files {
         println!("cargo:rerun-if-changed={}", path.display());
         let rel = path
@@ -37,7 +40,7 @@ fn main() {
             .to_string_lossy()
             .replace('\\', "/");
         let abs = path.to_string_lossy().replace('\\', "/");
-        let _ = writeln!(generated, "    ({rel:?}, include_str!({abs:?})),");
+        writeln!(generated, "    ({rel:?}, include_str!({abs:?})),").expect("write sprite entry");
     }
     generated.push_str("];\n");
 

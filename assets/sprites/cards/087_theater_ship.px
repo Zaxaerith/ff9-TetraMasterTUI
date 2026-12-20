@@ -1,0 +1,95 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/playstation/finalfantasy9/asset/59144/page-1/
+# Original asset: ff9_original/Tetra_Master_59144.png; crop: (429, 378, 466, 421)
+format: px3
+id: 86
+slug: 087_theater_ship
+source: adapted-ff9-ps1
+style: pixel art
+---palette---
+A=#787878
+B=#585858
+C=#000008
+D=#606060
+E=#707070
+F=#686868
+G=#201010
+H=#100808
+I=#080000
+J=#604838
+K=#807870
+L=#202028
+M=#383030
+N=#101010
+O=#785840
+P=#A07850
+Q=#808080
+R=#907868
+S=#505050
+T=#684828
+U=#504848
+V=#F8E890
+W=#281810
+X=#402008
+---32x40---
+................................
+................................
+.BBFFEPAED...................AP.
+......EEFDBB........QF.....AFER.
+......DQAA.AR.SBDA...S........E.
+......JEBF..D.AEDBDEDPABBDSFFEJ.
+....ABO...EFOEOK....AO.RD....KP.
+......O.....B.V.K....B.PPR...AB.
+......D.....B.RREPJ.AB.RR....AB.
+......D.....B.PQAVX.AS.RR....AB.
+......B.....DQREQVPE.BKRRE...AB.
+......B.EA..EPTTVVPPPOMPPP...AB.
+......B.O...ATPPPPJVVOHVPP...AB.
+......D.P....BVOBEAMKBLPRO....D.
+.DJ...B.P.A.LEPPPPPJGBERUE...AC.
+..BM..FAP..FMMOPVVVVUOEPPO...OR.
+....UMMOOOPPMXRMMPVPTMPOPO.SPPP.
+....UUCTTG.ELWTWMPPPJNPVVJ.EOOP.
+....RUCPPXAONLPOOPPOBMMPVO.KSS..
+...KEPTUDLKPHPSUPPPPOPMVPJ.EOP..
+....VPVPPPRJCLVPTPTMJBGVPUPRRUP.
+...DPPVVVPPOMWVVGXIVVPPVPBTTOMR.
+...MCPVVVTOJPTVPXPCPOOPPOPW.PPP.
+....UWOVPPPJOJVPOPMPTOPXPOT.OOO.
+...KOTSMWXWXXXXXTTTVVVVTTPC.KR..
+.....XJMGGGXXGGGGNIPVVPOOPLWCMB.
+.....SXJGXXXXXXXXMGXXXGOOJHMDOP.
+......XXXXXXTXXGMLGXXXWGRLC..DU.
+......TXXXTXTTXXOGXNPJIOCIN..SS.
+......MGGGXTTTTXOXXGIWWJMJK.....
+......HGHICCCILXOTTXWXWCJRJ.....
+......NLXGWGGHICCIWMHGCGJJ......
+......N.MWGGHGHGHICCCNGDA.......
+........MC..XGILLCSUSN..........
+.......FBDFLIW..BGNUNF..........
+..........LNMD..NGLMU...........
+..........U.U...GH..FA..........
+................................
+................................
+................................
+---16x20---
+................
+................
+.BFFAD........A.
+...AQ.RFD.......
+......PE..K.....
+......BRA.A...A.
+......EVOE.VP.A.
+.......PBUKJO...
+..U.R.OMPPTMO.V.
+...MT.LTMTJPJ.O.
+...PTQCTPPVOTFP.
+..MPVPPTXCOVP.P.
+...WXOOOPOTPXDP.
+...XJWXXXIXHJMO.
+...MTTTTOXIMN...
+...CGCCNOXWCR...
+.....HHIHBHA....
+......M.N.U.....
+................
+................

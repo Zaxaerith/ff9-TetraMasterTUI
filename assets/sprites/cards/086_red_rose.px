@@ -1,0 +1,95 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/playstation/finalfantasy9/asset/59144/page-1/
+# Original asset: ff9_original/Tetra_Master_59144.png; crop: (376, 378, 414, 422)
+format: px3
+id: 85
+slug: 086_red_rose
+source: adapted-ff9-ps1
+style: pixel art
+---palette---
+A=#180000
+B=#787878
+C=#808080
+D=#282820
+E=#606060
+F=#F8F8D0
+G=#585048
+H=#786050
+I=#401808
+J=#B08860
+K=#B8A090
+L=#381808
+M=#604030
+N=#707070
+O=#B88870
+P=#504848
+Q=#685038
+R=#382010
+S=#382820
+T=#503830
+U=#906850
+V=#A88860
+W=#584028
+X=#403018
+---32x40---
+................................
+................................
+..........B.....E.............G.
+..............KG............NQE.
+..............GK...I............
+.............G.GEGXM............
+...............KCCNTOOOOVVOOUVO.
+..............BKCPPOKKFKKFKVOUH.
+..............EOKSUOOKOVKKVOVEQ.
+.............BEKHOVOFHGOOPUKVOI.
+.........BBBE.MFVKFFHKFFKFVHKWT.
+.........C....MUKOKKKFFHFVHFXAL.
+.........KC..TMUJJJKJKUOJHFFALA.
+........KFK..TWOUMUKJCHKHFFXLIL.
+........CIWPEMRKAAVMQMUBKHLIIIM.
+........NMMIIIVKMMAIMMHMNLIIIMM.
+........PMIILLNXUUMIMMMMXLLLHQT.
+........MUQQPPIIMUMLMMMULLIQTXA.
+......MJJIILIMUCUMIIALILTMWXAT..
+......UMIXQMXIMUKKCBDDXAFUMDAEX.
+.....BUQWPEJUWWIUUJVDPLLAAAATII.
+.KBBBRRRAPEUJQQWMIIIPTALAAASLXT.
+..KKEORQGLREUSHKAGEEUMXSAQRTEGE.
+...REJUULLALWHHQDEGDHHRLQXET....
+...DPMMJUHMHHMLLAPXJALLAPAEDP...
+...EDIXMMQHJVTSSLCOARRAXHPDKPUB.
+....FXQMMMMMXXXMOMAXLTHQ...PFFG.
+.K..KIIIWMWMQMUUOMAAWHLS...CKFG.
+....VHUUUOOMMMUJJKUXCSHRSTCCFKA.
+....VWQHUHAOOUUMFKOLP..NKUECFNA.
+....HAATTALAAUKOLXG.........JGF.
+...HHXKFKXMQUOULLM..........NCE.
+..HEUFFJUVVVVKHXM..........NCB..
+.HEUKJJESTTTTAAD...........BE...
+.JKJMM..DDDDDM.............K....
+.JJM....BGPDD...................
+.MMEEBEEB.DDE...................
+................................
+................................
+................................
+---16x20---
+................
+................
+........E.......
+.......G........
+........CNOOVOV.
+.......EHVFOOKO.
+.....C.MKKKHFFA.
+....KF.WUUJKHXI.
+....NMIVMAMMNIM.
+....KKIGUILXAQA.
+...BWPUWUJDLAAI.
+.KKRRXMDMQSLARE.
+..DMUHHLAXAAPD..
+...XMMXXOALQ.PF.
+...WUHOUFOPNKCN.
+...ATAAKLG....G.
+.HUJSTTA.....B..
+.JM.BGD.........
+................
+................

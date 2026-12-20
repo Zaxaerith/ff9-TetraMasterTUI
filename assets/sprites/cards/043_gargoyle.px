@@ -1,0 +1,95 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/playstation/finalfantasy9/asset/59144/page-1/
+# Original asset: ff9_original/Tetra_Master_59144.png; crop: (168, 195, 206, 242)
+format: px3
+id: 42
+slug: 043_gargoyle
+source: adapted-ff9-ps1
+style: pixel art
+---palette---
+A=#282828
+B=#182018
+C=#181818
+D=#303030
+E=#202020
+F=#383838
+G=#101010
+H=#384038
+I=#404040
+J=#707870
+K=#182020
+L=#484848
+M=#606060
+N=#808880
+O=#283028
+P=#303830
+Q=#080808
+R=#586058
+S=#384040
+T=#585858
+U=#202820
+V=#505850
+W=#687068
+X=#485050
+---32x40---
+................................
+.....JFFLF............DDWVQFMTT.
+.....JIFDF..........NUADRLAVMMM.
+.......DPM..........XCUIMWXMWJJ.
+......LADL..........VGUFVLTTMJN.
+......VXHCD..........CCDIXWWJNJ.
+.......LIEGJ.........MDDSNLJWJJ.
+.......MVCGT..........SICNTLNNN.
+........LADA..........LPCHNIJNJ.
+.........FMJA..JKADIVOAMIKSNNJN.
+.......NRFDEA..LQFMWNRCVHAQJMJN.
+......FGEDOGQNNNICWWJROXNJVMVNN.
+.....PKVRWLGNNNNNFKIMFIAJNNRRNN.
+.....PBJWJLVNVJVNWTEXXDMJLFLVAM.
+....RTFSRMSJLUJFMVNKTAOSHTFHXGD.
+...MJNKDAFUJIJJNWNWKIIADFFLDAVM.
+...JJXJIABBUMHCBGCIPBBBDLMEDVA..
+...JFWRDKBBBBQBBCEFABBADQDGGAG..
+..JJIDLDDBBBBGBBBQDABRSECGKECGC.
+.WEHIFDXTOBBBQHBHXMPSVHAEEOBAAA.
+.NGDCFIOGDSABBFFEAEBAEOUEQ..GCE.
+..GUCQKPQACAFBBBBBEBAEEUBQ..KKL.
+...PFCQUJQAEEFBBBBBAECEEQL..RG..
+...MI....FQQGBAIDPAKCCGCM....G..
+..TSA.........QGBBBGCCGQ......A.
+.MTLO.........CBCGGGCCGQ......T.
+.NMWA.........ICEEEAKGCQ........
+.LLAW........CBCDAQQCAPA........
+.HAC.........FIEKCW.GDHP........
+.OCF........EFAUQW..GIFOF.......
+.CG........CDAAEI...GVHHQ.......
+.A.......JCFDFFQ....IKDHSG......
+.N.......GDOOAQP....JCFDFFQL....
+.N.......QOADEFI.....AEDEACG....
+.N.......UUAAVMF.....OAAAUAK....
+.........PSDELFC.....KEODDIXV...
+.........IMVSAPC.....VQDHLIIM...
+.........TIXI.CA......QDRTDLE...
+................................
+................................
+---16x20---
+................
+...JLF.....DWFT.
+....PM....XIMMJ.
+....HC.....DIWN.
+....LA.....PCIN.
+....RFA.QMNVHJJ.
+...PRWNNNKMAJRN.
+...TRMLJMNTSHHG.
+..JXABMCGIBDLDA.
+.WHFTOBHHMSAEBA.
+.NDFGDBFEEAUE.C.
+..M..FGADACCM.G.
+.ML....CCGCQ....
+.LA....BDQCA....
+.OF...EAQ.GOF...
+.A...JDF..IHS...
+.N...UAM...AAK..
+.....ISP...DHI..
+................
+................

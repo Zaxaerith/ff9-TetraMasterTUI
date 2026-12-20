@@ -16,6 +16,17 @@ pub fn effective_stats(attacker: CardInstance, defender: CardInstance) -> (u8, u
     (attack.max(1), defense.max(1))
 }
 
+/// Probability of a strict attacker win under the original remainder rolls.
+pub fn attacker_win_probability(attack: u8, defense: u8) -> f64 {
+    let a = f64::from(attack.max(1));
+    let d = f64::from(defense.max(1));
+    if a <= d {
+        (a - 1.0) / (2.0 * d)
+    } else {
+        1.0 - (d + 1.0) / (2.0 * a)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BattleEvent {
     pub attacker_pos: u8,

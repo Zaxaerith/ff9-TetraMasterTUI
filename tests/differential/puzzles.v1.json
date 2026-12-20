@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "puzzles": [
+    {
+      "id": "last_arrow_capture",
+      "name_key": "puzzle.last_arrow_capture",
+      "position": {
+        "seed": 42,
+        "first": "Opponent",
+        "blocked": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "placed": [
+          {
+            "pos": 0,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 0
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 0,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 1,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 1
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 1,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 2,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 2
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 2,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 3,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 3
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 3,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 4,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 0
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 5,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 6,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 1
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 6,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 2,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 7,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 2
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 7,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 8,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 3
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 8,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 9,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 4
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 9,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          }
+        ],
+        "hands": [
+          [
+            null,
+            null,
+            null,
+            null,
+            {
+              "species_id": 4,
+              "arrows": 4,
+              "atk": 2,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "goal": {
+        "kind": "win_within",
+        "moves": 1
+      }
+    },
+    {
+      "id": "quarter_chance_battle",
+      "name_key": "puzzle.quarter_chance_battle",
+      "position": {
+        "seed": 42,
+        "first": "Opponent",
+        "blocked": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "placed": [
+          {
+            "pos": 0,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 0
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 0,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 1,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 1
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 1,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 2,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 2
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 2,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 3,
+            "origin": {
+              "owner": "Player",
+              "hand_slot": 3
+            },
+            "owner": "Player",
+            "card": {
+              "species_id": 3,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 4,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 0
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 5,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 6,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 1
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 6,
+              "arrows": 64,
+              "atk": 0,
+              "pdef": 2,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 7,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 2
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 7,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 8,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 3
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 8,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          },
+          {
+            "pos": 9,
+            "origin": {
+              "owner": "Opponent",
+              "hand_slot": 4
+            },
+            "owner": "Opponent",
+            "card": {
+              "species_id": 9,
+              "arrows": 0,
+              "atk": 0,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          }
+        ],
+        "hands": [
+          [
+            null,
+            null,
+            null,
+            null,
+            {
+              "species_id": 4,
+              "arrows": 4,
+              "atk": 2,
+              "pdef": 0,
+              "mdef": 0,
+              "card_type": "P"
+            }
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "goal": {
+        "kind": "win_rate",
+        "min_basis_points": 2500
+      }
+    }
+  ]
+}

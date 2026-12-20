@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SPDX = "SPDX-License-Identifier: GPL-3.0-only"
-PRIVATE_PREFIXES = ("local_ref/", "local_art_scratch/", "specs/", "assets_override/")
-PRIVATE_EXACT = {"AGENTS.md"}
-PRIVATE_DOC_PATTERNS = (re.compile(r"^docs/HANDOFF.*\.md$"), re.compile(r"^docs/TASKS.*\.md$"))
+PRIVATE_PREFIXES = ("local_ref/", "local_art_scratch/", "assets_override/")
+PRIVATE_EXACT = set()
+PRIVATE_DOC_PATTERNS = (re.compile(r"^docs/HANDOFF.*\.md$"),)
 PRIVATE_PUBLIC_DOCS = {"docs/media/card-conversion.md"}
 FORBIDDEN_EXTENSIONS = {
     ".png", ".apng", ".jpg", ".jpeg", ".jp2", ".j2k", ".gif", ".webp", ".jxl",

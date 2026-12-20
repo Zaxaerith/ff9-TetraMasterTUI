@@ -1,0 +1,95 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/playstation/finalfantasy9/asset/59144/page-1/
+# Original asset: ff9_original/Tetra_Master_59144.png; crop: (432, 195, 466, 241)
+format: px3
+id: 47
+slug: 048_garuda
+source: adapted-ff9-ps1
+style: pixel art
+---palette---
+A=#C0A058
+B=#302800
+C=#207048
+D=#806030
+E=#180000
+F=#081038
+G=#A08058
+H=#A0A0A0
+I=#100010
+J=#280008
+K=#180008
+L=#686828
+M=#380818
+N=#401830
+O=#381820
+P=#702848
+Q=#282050
+R=#181848
+S=#807050
+T=#205030
+U=#284018
+V=#483810
+W=#B09058
+X=#281018
+---32x40---
+................................
+......................GWAAAASP..
+.....................GAWGDOMON..
+....D................AWDNPNKXN..
+...DAPG.....HHQ......WWNNMNPPN..
+..DAAGNPHSHHQQS......ADIJIXXKI..
+...DAADGPQQS.........ANKMMNPPN..
+....DAAPPP...........AVEMMIEIF..
+.....DANNP...........AVJMONOXR..
+.....DAPPP...........ALEJJJOPN..
+......DVMP.Q.........WSEJNNIEF..
+.....GAWGGGGSDQ...DDHOEJJMIFPQ..
+....AAAAAGGGSDSQDDAWDEJMOJNQIF..
+...AAAAGGDSDSSDSGSVJEMMKJNIQQR..
+..GAAAGDPMJMDDDVOKIJJKOPXIQFQQ..
+..GAAGVJNMNMEJJNLJMMMMIXPRRQRF..
+........PMMDAAAAPH.SNNXMNFQQR...
+.......PPAAAWWGSXNH..NINFXFQQ...
+......PDAAWSSLVLKEJS..S.QRRRQ...
+.......SLVVLLVLVMOOIN....RSSQS..
+...........EIBXQQRQQQP....QCCS..
+..........UIUTUQFFRRQFS....CCC..
+.........SLGAWSQFFFFQQFS....CC..
+.......QQQQPSSAUFFRQQQQRC.......
+....SNOXBOXBQPGSRFQRQCCCRC......
+...LNNNVBOXXBBBOFFCCQCCCCQTC....
+....LOPOBBXXBBBNNFQCCCTTTTTBTL..
+......NPBBBBBBBPNTCQCTTCTTUTVU..
+........BBBBBBBNNUCUTUTTCULVLL..
+.........BBBBBBVTCTUUTUTVLLLSL..
+.........VVVLLVVLLLLLLLLSLD.....
+..........LVLDSVLSLSLLLL........
+..........HS..HG..G.S.S.........
+..........HH..HH................
+..........HH..HH................
+..........SSS.GVV...............
+.........CUSL.CXLC..............
+........CLUVTCUUTUC.............
+.......TUUUSUUTTLTUC............
+................................
+---16x20---
+................
+...........AAS..
+..D.......ANPX..
+.DANPQ....ANNO..
+..DPP.....AMKI..
+...AMQ....WJNE..
+...AGGD..DOJOP..
+.GAGPMDVKJKXRQ..
+..SMJJMSSJMEQQ..
+...MASLLES.QQQ..
+.....EBQRQP.SC..
+.....GWQFFQ..C..
+..MVBXOQFQCCR...
+..LNBXBNFCCTTT..
+.....BBVCUTVVS..
+.....VLVLLLSS...
+.....H.H........
+.....H.H........
+....CVCUU.......
+................

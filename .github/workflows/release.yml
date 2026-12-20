@@ -59,8 +59,35 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Build release binaries
         run: |
-          cargo build --release -p tmt-tui --bin tmt
-          cargo build --release -p tmt-ai --bin tmt-engine
+          cargo build --release --locked -p tmt-tui --bin tmt
+          cargo build --release --locked -p tmt-ai --bin tmt-engine
+      - name: Smoke test release binaries (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $versionOut = (& "target/release/tmt.exe" --version) -join "`n"
+          if ($LASTEXITCODE -ne 0 -or $versionOut -notmatch "Tetra Master TUI \(tmt\) \d+\.\d+\.\d+") {
+            throw "Unexpected tmt --version output: $versionOut"
+          }
+          $helpOut = (& "target/release/tmt.exe" --help) -join "`n"
+          if ($LASTEXITCODE -ne 0 -or $helpOut -notmatch "--original-art-only") {
+            throw "Unexpected tmt --help output"
+          }
+          $tmiOut = ("tmi`nisready`nquit" | & "target/release/tmt-engine.exe") -join "`n"
+          if ($LASTEXITCODE -ne 0 -or $tmiOut -notmatch "(?m)^tmiok\r?$" -or $tmiOut -notmatch "(?m)^readyok\r?$") {
+            throw "Unexpected tmt-engine TMI handshake output: $tmiOut"
+          }
+      - name: Smoke test release binaries (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version_out="$(./target/release/tmt --version)"
+          printf '%s\n' "$version_out" | grep -Eq 'Tetra Master TUI \(tmt\) [0-9]+\.[0-9]+\.[0-9]+'
+          ./target/release/tmt --help | grep -q -- '--original-art-only'
+          tmi_out="$(printf 'tmi\nisready\nquit\n' | ./target/release/tmt-engine)"
+          printf '%s\n' "$tmi_out" | grep -q '^tmiok$'
+          printf '%s\n' "$tmi_out" | grep -q '^readyok$'
       - name: Package Windows archive
         if: runner.os == 'Windows'
         shell: pwsh

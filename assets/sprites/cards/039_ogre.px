@@ -1,0 +1,94 @@
+# Unofficial fan adaptation of Final Fantasy IX imagery; NOT covered by GPL-3.0-only
+# Source reference: https://www.spriters-resource.com/mobile/finalfantasyrecordkeeper/asset/70786/
+# Original asset: bosses/Ogre.png; crop: (66, 12, 121, 81)
+format: px3
+id: 38
+slug: 039_ogre
+source: adapted-ffrk
+style: pixel art
+---palette---
+A=#101010
+B=#112408
+C=#3C3732
+D=#231C15
+E=#184A50
+F=#4F300E
+G=#9B7D37
+H=#2D4C21
+I=#6B2B2B
+J=#925351
+K=#460A0A
+L=#A6937D
+M=#695F58
+N=#DACB81
+O=#357A7F
+P=#5F783C
+Q=#E6D5C2
+R=#5DA29B
+S=#AF6400
+T=#C38C82
+U=#6E2828
+V=#C33C3C
+W=#6F3E00
+---32x40---
+................................
+..............................M.
+..............................M.
+..............................L.
+..............................L.
+.............................CL.
+................FF...........CC.
+...............FNB...........CC.
+............FNBHPB...........MC.
+...........GBHPPGH...........MD.
+..........GIAHPNNGF..........LD.
+.........NJIAHHNPHB.........CLD.
+........DJTIFBHGPNB.........CLD.
+.......FITJJGBGHNTF.........MQD.
+.M.....NTJJJGBFPTHK........CCMD.
+.LLM...JTJJJIBHHVPH........CCMD.
+..CQM..IJJJJIABBVPH........LCMM.
+...CQ..FIJJJIABBUHBF.......DQLD.
+...AQC.SIJJJIABBUHBGD.......CD..
+....CLCASIIIJGAGGBFSAM.....KAK..
+....ALLASIIIIFGFFAREBC.....RQL..
+.....CQLCIIIKAEOQEQQBAAGDEOOBE..
+.....ACQLKAAKAECCLUKLAAMCOEEEBB.
+.....ACQQADAKIBKKVUEOBACCEBAAA..
+.......ACADADKKOQOREAGADDBAKAEA.
+.......AFGABSFABEBAFNFDADAAFOA..
+......AIJJAEEFSANNGAAALAA..A....
+.....AAEAAROAAJGAABHHBR.........
+.....AEEEOEBEAALBHBHBFBD........
+.....AEOREBROEAABPBBBBRA........
+.....AAEOEOABOBPAFHHGNGGK.......
+.....AABEEBOOADAHNEGABGAS.......
+....ADCAAEBAIADCANAAAGGAK.......
+....ADAAAADAGAADCFFBBGHBG.......
+....DDDAACADADADDNFHHAPHA.......
+...ADACCDADAACCAAFFBBHHAA.......
+...ADCACCDAKWKACABAAAAAP........
+.....ADAAAKSSWKDBFAAPA..........
+.......AAAKKKDAAAF..............
+................................
+---16x20---
+................
+................
+................
+..............C.
+.......FB.....C.
+......NPN.....M.
+.....TGHPB....L.
+.M..NJIFTK...CM.
+.CL.IJJHVH...MM.
+..ACSJJBUB....D.
+...LAIIGFRA..RL.
+...AQKIECUADEEB.
+....AFAKOEAAAAA.
+....BARFGABA....
+...AEEEABBBG....
+...AEERAGOGBK...
+...CAAIDDGAB....
+..AACCACAFHB....
+...AAKSKBAA.....
+................

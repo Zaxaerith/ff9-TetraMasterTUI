@@ -1,19 +1,32 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::Deserialize;
 use tmt_core::career::{grow_card, upgrade_card_type};
 use tmt_core::{
-    Arrows, BattleEvent, CardCatalog, CardInstance, CardSpecies, CardType, CareerError, Cell,
-    CollectorLevel, Direction, HAND_SIZE, I18nCatalog, Inventory, MatchError, MatchEvent,
-    MatchOutcome, MatchPhase, MatchSettlement, MatchState, MoveAction, Mulberry32, Owner, TMPos,
-    VisibleCell, WorldCatalog, blocked_count, collector_level, roll_battle,
+    AchievementId, AchievementProgress, AiLevelStatus, Arrows, BattleEvent, CaptureCause,
+    CaptureEvent, CardCatalog, CardInstance, CardOrigin, CardPoolStatus, CardSpecies, CardType,
+    CareerError, Cell, CoachingFeedback, CollectorLevel, DailyChallenge, DailyDate, Direction,
+    HAND_SIZE, I18nCatalog, Inventory, MatchError, MatchEvent, MatchOutcome, MatchPhase,
+    MatchSettlement, MatchState, MoveAction, Mulberry32, Owner, PS1_CARD_POOL_WEIGHTS,
+    PuzzleCatalog, PuzzleDifficulty, PuzzleError, PuzzleGoal, PuzzlePlacement, PuzzlePosition,
+    PuzzleSession, PuzzleStatus, ReplayAction, ReplayError, ReplayMetadata, ReplayPlayer,
+    ReplayRecord, ReplayRecorder, TMPos, TutorialCatalog, TutorialInstruction, TutorialLesson,
+    TutorialProgress, TutorialSession, TutorialStatus, VisibleCell, WorkshopDraft, WorkshopError,
+    WorldCatalog, WorldRegion, attacker_win_probability, blocked_count, collector_level,
+    effective_stats, roll_battle, verify_puzzle_solvable, verify_puzzle_solvable_with_budget,
 };
 
 const PROBES: &str = include_str!("../../../tests/differential/probes_rules.json");
 const FIXTURES: &str = include_str!("../../../tests/differential/fixtures_ps1.json");
 const MATCHES: &str = include_str!("../../../tests/differential/matches_deterministic.json");
+const CARDS: &str = include_str!("../../../assets/data/cards.v1.json");
+const WORLD: &str = include_str!("../../../assets/data/world.v1.json");
+const I18N: &str = include_str!("../../../assets/i18n/i18n.v1.json");
+const PUZZLES: &str = include_str!("../../../tests/differential/puzzles.v1.json");
+const OFFICIAL_PUZZLES: &str = include_str!("../../../assets/data/puzzles.v1.json");
+const OFFICIAL_TUTORIALS: &str = include_str!("../../../assets/data/tutorials.v1.json");
 
 #[derive(Deserialize)]
 struct ProbeFile {
@@ -137,6 +150,7 @@ fn species(id: u8, max: u8) -> CardSpecies {
         id,
         slug: format!("fixture_{id}"),
         tier: id / 10 + 1,
+        rarity: 0,
         default_atk: 0,
         max_atk: max,
         default_pdef: 0,
@@ -618,9 +632,6 @@ fn collector_rank_thresholds_match_source() {
 
 #[test]
 fn real_v1_assets_deserialize_losslessly() {
-    const CARDS: &str = include_str!("../../../assets/data/cards.v1.json");
-    const WORLD: &str = include_str!("../../../assets/data/world.v1.json");
-    const I18N: &str = include_str!("../../../assets/i18n/i18n.v1.json");
     let catalog: CardCatalog = serde_json::from_str(CARDS).unwrap();
     let world: WorldCatalog = serde_json::from_str(WORLD).unwrap();
     let i18n: I18nCatalog = serde_json::from_str(I18N).unwrap();
@@ -629,10 +640,20 @@ fn real_v1_assets_deserialize_losslessly() {
     assert_eq!(i18n.schema_version, 1);
     assert_eq!(catalog.cards.len(), 100);
     assert_eq!(i18n.locales.len(), 4);
+    assert!(
+        catalog
+            .stat_provenance
+            .as_ref()
+            .is_some_and(|source| !source.rarity_source.is_empty())
+    );
+    assert_eq!(catalog.get(97).unwrap().slug, "namingway");
+    assert_eq!(catalog.get(99).unwrap().slug, "airship");
+    let mut rarity_counts = [0; 7];
     for (id, card) in catalog.cards.iter().enumerate() {
         assert_eq!(card.id, id as u8);
         assert_eq!(catalog.get(card.id), Some(card));
         assert!((1..=10).contains(&card.tier));
+        rarity_counts[usize::from(card.rarity)] += 1;
         assert!(matches!(card.base_type, CardType::P | CardType::M));
         assert!(card.default_atk <= card.max_atk);
         assert!(card.default_pdef <= card.max_pdef);
@@ -650,6 +671,97 @@ fn real_v1_assets_deserialize_losslessly() {
             assert!(i18n.get(locale, &format!("card.{}", card.slug)).is_some());
         }
     }
+    assert_eq!(rarity_counts, [56, 14, 10, 8, 5, 2, 5]);
+    assert_eq!(world.regions.len(), 14);
+    for region in &world.regions {
+        let anchor = region.map_anchor.expect("official region map anchor");
+        assert!(anchor.x160 < 160 && anchor.y90 < 90);
+        assert!(anchor.x96 < 96 && anchor.y54 < 54);
+    }
+    let mut legacy_region = serde_json::to_value(&world.regions[0]).unwrap();
+    legacy_region.as_object_mut().unwrap().remove("map_anchor");
+    let legacy: WorldRegion = serde_json::from_value(legacy_region.clone()).unwrap();
+    assert!(legacy.map_anchor.is_none());
+    assert_eq!(serde_json::to_value(legacy).unwrap(), legacy_region);
+    assert_eq!(
+        world
+            .regions
+            .iter()
+            .map(|region| region.locations.len())
+            .sum::<usize>(),
+        46
+    );
+    assert_eq!(
+        world
+            .regions
+            .iter()
+            .map(|region| region.npcs.len())
+            .sum::<usize>(),
+        75
+    );
+    assert_eq!(world.progression.len(), 32);
+    assert_eq!(world.card_pool_weights, PS1_CARD_POOL_WEIGHTS);
+    assert_eq!(
+        world
+            .card_pool_weights
+            .iter()
+            .map(|&weight| u16::from(weight))
+            .sum::<u16>(),
+        256
+    );
+    assert_eq!(world.tournament.rounds.len(), 3);
+    assert_eq!(
+        world.tournament.rounds[1].opponent_ids,
+        ["cardona_bishop", "mario"]
+    );
+    assert_eq!(world.region("memoria").unwrap().npcs.len(), 5);
+    assert_eq!(
+        world.npc("shopkeeper_eve").unwrap().ai_level_status,
+        AiLevelStatus::FieldOpcodeVerified
+    );
+    assert_eq!(
+        world.npc("defense_phantom").unwrap().card_pool_status,
+        CardPoolStatus::SingleSpeciesDocumented
+    );
+    assert!(
+        world
+            .provenance
+            .pool_status
+            .contains_key("estimated_from_guide")
+    );
+    assert!(
+        world
+            .provenance
+            .ai_level_status
+            .contains_key("field_opcode_verified")
+    );
+    let mut progress = BTreeSet::from(["treno_round_1_won".to_owned()]);
+    assert_eq!(
+        world.tournament_opponent(2, &progress).unwrap().id,
+        "cardona_bishop"
+    );
+    progress.insert("hippos_prize_seen".to_owned());
+    assert_eq!(world.tournament_opponent(2, &progress).unwrap().id, "mario");
+
+    let progress_ids: BTreeSet<_> = world
+        .progression
+        .iter()
+        .map(|node| node.id.as_str())
+        .collect();
+    assert_eq!(progress_ids.len(), 32);
+    for node in &world.progression {
+        assert!((1..=4).contains(&node.disc));
+        assert!(
+            node.requires
+                .iter()
+                .all(|id| progress_ids.contains(id.as_str()))
+        );
+    }
+    let english = &i18n.locales["en"];
+    assert!(english.len() >= 413);
+    for entries in i18n.locales.values() {
+        assert!(entries.keys().eq(english.keys()));
+    }
     assert!(
         world
             .regions
@@ -660,14 +772,39 @@ fn real_v1_assets_deserialize_losslessly() {
         assert!(catalog.get(id).is_some());
     }
     for region in &world.regions {
+        assert!(progress_ids.contains(region.unlock.as_str()));
         for locale in ["zh-CN", "zh-TW", "en", "ja"] {
             assert!(i18n.get(locale, &region.name_key).is_some());
+            for location in &region.locations {
+                assert!(i18n.get(locale, &location.name_key).is_some());
+            }
             for npc in &region.npcs {
                 assert!(i18n.get(locale, &npc.name_key).is_some());
+                for line in npc.dialogue.values() {
+                    assert!(i18n.get(locale, &line.i18n_key).is_some());
+                }
             }
         }
         for npc in &region.npcs {
+            assert!(
+                region
+                    .locations
+                    .iter()
+                    .any(|location| location.id == npc.location_id)
+            );
+            assert!(progress_ids.contains(npc.unlock.as_str()));
+            assert!(npc.ai_level <= 3);
+            assert_eq!(npc.card_pool.len(), 16);
             assert!(npc.card_pool.iter().all(|&id| catalog.get(id).is_some()));
+        }
+    }
+    for locale in ["zh-CN", "zh-TW", "en", "ja"] {
+        assert!(i18n.get(locale, &world.tournament.name_key).is_some());
+        for node in &world.progression {
+            assert!(i18n.get(locale, &node.name_key).is_some());
+        }
+        for line in world.dialogue.values() {
+            assert!(i18n.get(locale, &line.i18n_key).is_some());
         }
     }
     for (i, title) in probes().collector.rank_titles.iter().enumerate() {
@@ -687,6 +824,473 @@ fn real_v1_assets_deserialize_losslessly() {
     assert_eq!(
         serde_json::to_value(&i18n).unwrap(),
         serde_json::from_str::<serde_json::Value>(I18N).unwrap()
+    );
+}
+
+#[test]
+fn authored_endgames_verify_fixed_moves_and_exact_win_rate() {
+    let catalog = PuzzleCatalog::from_json(PUZZLES).unwrap();
+    let easy = catalog.get("last_arrow_capture").unwrap();
+    let action = MoveAction::PlaceCard {
+        hand_slot: 4,
+        pos: 5,
+    };
+    let verification = verify_puzzle_solvable(easy).unwrap();
+    assert!(verification.solvable);
+    assert_eq!(verification.win_probability, 1.0);
+    assert_eq!(verification.best_action, Some(action));
+    let mut session = PuzzleSession::new(easy).unwrap();
+    assert_eq!(session.status(), PuzzleStatus::InProgress);
+    session.apply_action(action).unwrap();
+    assert_eq!(session.status(), PuzzleStatus::Solved);
+    assert_eq!(session.moves_used(), 1);
+    assert!(session.apply_action(action).is_err());
+
+    let chance = catalog.get("quarter_chance_battle").unwrap();
+    let verification = verify_puzzle_solvable(chance).unwrap();
+    assert!(verification.solvable);
+    assert_eq!(verification.win_probability, 0.25);
+    assert_eq!(verification.best_action, Some(action));
+    assert_eq!(attacker_win_probability(2, 2), 0.25);
+    assert_eq!(attacker_win_probability(0, 0), 0.0);
+    assert_eq!(attacker_win_probability(4, 2), 0.625);
+    let mut impossible = chance.clone();
+    impossible.goal = PuzzleGoal::WinRate {
+        min_basis_points: 2501,
+    };
+    assert!(!verify_puzzle_solvable(&impossible).unwrap().solvable);
+    assert!(matches!(
+        verify_puzzle_solvable_with_budget(chance, 0),
+        Err(PuzzleError::SearchLimit)
+    ));
+}
+
+#[test]
+fn all_official_puzzles_deserialize_and_meet_their_solution_goals() {
+    let catalog = PuzzleCatalog::from_json(OFFICIAL_PUZZLES).unwrap();
+    let i18n: I18nCatalog = serde_json::from_str(I18N).unwrap();
+    assert_eq!(catalog.schema_version, 1);
+    assert_eq!(catalog.puzzles.len(), 16);
+    assert_eq!(
+        serde_json::to_value(&catalog).unwrap(),
+        serde_json::from_str::<serde_json::Value>(OFFICIAL_PUZZLES).unwrap()
+    );
+    let mut difficulties = [0; 3];
+    for puzzle in &catalog.puzzles {
+        let difficulty = puzzle.difficulty.expect("official puzzle difficulty");
+        difficulties[match difficulty {
+            PuzzleDifficulty::Easy => 0,
+            PuzzleDifficulty::Medium => 1,
+            PuzzleDifficulty::Hard => 2,
+        }] += 1;
+        let hint = puzzle
+            .hint_key
+            .as_deref()
+            .expect("official puzzle hint key");
+        for locale in ["zh-CN", "zh-TW", "en", "ja"] {
+            assert!(
+                i18n.get(locale, &puzzle.name_key).is_some(),
+                "{}: {locale}",
+                puzzle.id
+            );
+            assert!(i18n.get(locale, hint).is_some(), "{}: {locale}", puzzle.id);
+        }
+        let verification =
+            verify_puzzle_solvable(puzzle).unwrap_or_else(|error| panic!("{}: {error}", puzzle.id));
+        assert!(
+            verification.solvable,
+            "{}: probability {} did not meet {:?}",
+            puzzle.id, verification.win_probability, puzzle.goal
+        );
+        let action = verification
+            .best_action
+            .expect("official puzzle first action");
+        assert!(
+            puzzle.start().unwrap().legal_moves().contains(&action),
+            "{}",
+            puzzle.id
+        );
+    }
+    assert_eq!(difficulties, [5, 7, 4]);
+}
+
+#[test]
+fn workshop_edits_and_round_trips_portable_codes() {
+    let catalog = PuzzleCatalog::from_json(PUZZLES).unwrap();
+    let puzzle = catalog.get("last_arrow_capture").unwrap().clone();
+    let mut workshop = WorkshopDraft::new(puzzle.clone());
+    let origin = CardOrigin {
+        owner: Owner::Opponent,
+        hand_slot: 1,
+    };
+    workshop.return_card(origin).unwrap();
+    assert!(matches!(
+        workshop.place_card(origin, 10, Owner::Opponent),
+        Err(WorkshopError::Position(10))
+    ));
+    workshop.place_card(origin, 6, Owner::Opponent).unwrap();
+    workshop
+        .set_card(
+            origin,
+            puzzle
+                .position
+                .placed
+                .iter()
+                .find(|placed| placed.origin == origin)
+                .unwrap()
+                .card,
+        )
+        .unwrap();
+    assert!(matches!(
+        workshop.set_blocked(5, true),
+        Err(WorkshopError::TooManyBlocks)
+    ));
+    workshop.set_blocked(10, false).unwrap();
+    workshop.set_blocked(10, true).unwrap();
+    workshop.set_goal(PuzzleGoal::WinWithin { moves: 1 });
+    assert_eq!(workshop.puzzle(), &puzzle);
+    assert!(workshop.validate().unwrap().solvable);
+    let code = workshop.export_code().unwrap();
+    assert!(!code.contains('\n'));
+    assert_eq!(WorkshopDraft::import_code(&code).unwrap(), workshop);
+    assert!(WorkshopDraft::import_code("TMT-PUZZLE-1:GG").is_err());
+}
+
+#[test]
+fn five_tutorial_lessons_use_real_battles_and_correct_wrong_moves() {
+    let catalog = TutorialCatalog::from_json(OFFICIAL_TUTORIALS).unwrap();
+    let i18n: I18nCatalog = serde_json::from_str(I18N).unwrap();
+    assert_eq!(catalog.schema_version, 1);
+    assert_eq!(catalog.lessons.len(), 5);
+    assert_eq!(
+        catalog
+            .lessons
+            .iter()
+            .map(|lesson| lesson.steps.len())
+            .sum::<usize>(),
+        16
+    );
+    assert_eq!(
+        serde_json::to_value(&catalog).unwrap(),
+        serde_json::from_str::<serde_json::Value>(OFFICIAL_TUTORIALS).unwrap()
+    );
+    for lesson in &catalog.lessons {
+        for locale in ["zh-CN", "zh-TW", "en", "ja"] {
+            for key in [&lesson.name_key, &lesson.description_key] {
+                assert!(i18n.get(locale, key).is_some(), "{locale}: {key}");
+            }
+            for exercise in &lesson.steps {
+                for key in [
+                    &exercise.prompt_key,
+                    &exercise.illegal_action_key,
+                    &exercise.success_key,
+                ] {
+                    assert!(i18n.get(locale, key).is_some(), "{locale}: {key}");
+                }
+                for allowed in &exercise.allowed_actions {
+                    assert!(
+                        i18n.get(locale, &allowed.feedback_key).is_some(),
+                        "{locale}: {}",
+                        allowed.feedback_key
+                    );
+                }
+            }
+        }
+    }
+    let mut progress = TutorialProgress::default();
+    let mut saw_backlash = false;
+    let mut saw_combo = false;
+    let mut saw_choice = false;
+    let mut attack_types = Vec::new();
+    let mut completed_exercises = 0;
+    let mut completed_actions = 0;
+    for lesson in TutorialLesson::ALL {
+        assert_eq!(progress.next_lesson(), Some(lesson));
+        let mut session = catalog.session(lesson).unwrap();
+        let embedded = TutorialSession::new(lesson);
+        assert_eq!(embedded.definition(), session.definition());
+        assert_eq!(embedded.state(), session.state());
+        while session.status() != TutorialStatus::LessonComplete {
+            if session.status() == TutorialStatus::ExerciseComplete {
+                assert!(session.advance_exercise());
+                continue;
+            }
+            let instruction = session.instruction().unwrap();
+            let action = session.expected_action().unwrap();
+            let allowed = session.current_allowed_action().unwrap();
+            assert_eq!((allowed.instruction, allowed.action), (instruction, action));
+            let before = session.state().clone();
+            if let Some(wrong) = before
+                .legal_moves()
+                .into_iter()
+                .find(|&other| other != action)
+            {
+                let feedback = session.apply_action(wrong);
+                assert_eq!(feedback.feedback, CoachingFeedback::TryAgain(instruction));
+                assert_eq!(session.state(), &before);
+                assert!(!feedback.feedback.message().is_empty());
+            }
+            let result = session.apply_action(action);
+            completed_actions += 1;
+            if matches!(
+                result.feedback,
+                CoachingFeedback::ExerciseComplete | CoachingFeedback::LessonComplete
+            ) {
+                completed_exercises += 1;
+            }
+            if let TutorialInstruction::UseType(card_type) = instruction {
+                let MoveAction::PlaceCard { hand_slot, .. } = action else {
+                    unreachable!()
+                };
+                let card = before.hand(Owner::Player)[usize::from(hand_slot)].unwrap();
+                assert_eq!(card.card_type, card_type);
+                let defender = before.board()[6].occupied().unwrap().card;
+                let expected = effective_stats(card, defender);
+                assert!(result.events.iter().any(|event| matches!(event,
+                    MatchEvent::Battle(battle) if (battle.atk_stat, battle.def_stat) == expected)));
+                attack_types.push(card_type);
+            }
+            if instruction == TutorialInstruction::PlaceForMultipleTargets {
+                saw_choice = matches!(
+                    session.state().phase(),
+                    MatchPhase::SelectBattleTarget { .. }
+                );
+            }
+            for event in result.events {
+                if let MatchEvent::Capture(capture) = event
+                    && capture.cause == CaptureCause::Combo
+                {
+                    saw_backlash |= capture.to == Owner::Opponent;
+                    saw_combo |= capture.to == Owner::Player;
+                }
+            }
+        }
+        assert!(progress.complete(&session));
+    }
+    assert_eq!(progress.next_lesson(), None);
+    assert_eq!(completed_exercises, 16);
+    assert_eq!(completed_actions, 18);
+    assert_eq!(
+        attack_types,
+        [CardType::P, CardType::M, CardType::X, CardType::A]
+    );
+    assert!(saw_choice && saw_combo && saw_backlash);
+}
+
+#[test]
+fn replay_records_seed_layout_actions_events_and_rematches() {
+    let fixture = matches()
+        .matches
+        .into_iter()
+        .find(|fixture| fixture.id == "perfect")
+        .unwrap();
+    let metadata = ReplayMetadata {
+        label: "Perfect".into(),
+        opponent_id: Some("mick".into()),
+        date: None,
+    };
+    let record = ReplayRecord::with_layout(
+        fixture.seed,
+        fixture.hands,
+        &fixture.blocked,
+        fixture.first,
+        metadata,
+    )
+    .unwrap();
+    let mut recorder = ReplayRecorder::new(record).unwrap();
+    for &action in &fixture.actions {
+        recorder.apply_action(ReplayAction::Move(action)).unwrap();
+    }
+    let final_state = recorder.state().clone();
+    assert_eq!(final_state, play_complete(&fixture));
+    let record = recorder.into_record();
+    let encoded = record.to_json().unwrap();
+    assert_eq!(ReplayRecord::from_json(&encoded).unwrap(), record);
+    let mut player = ReplayPlayer::new(record.clone()).unwrap();
+    for step in &record.steps {
+        assert_eq!(player.step_forward(), Some(step));
+    }
+    assert!(player.step_forward().is_none());
+    assert_eq!(player.state(), &final_state);
+    assert!(player.step_back().is_some());
+    assert_eq!(player.seek(0).unwrap(), &record.initial_state().unwrap());
+    assert!(player.step_back().is_none());
+    let mut tampered = record;
+    tampered.steps[0]
+        .events
+        .push(MatchEvent::Capture(CaptureEvent {
+            pos: 0,
+            from: Owner::Opponent,
+            to: Owner::Player,
+            cause: CaptureCause::ArrowCapture,
+        }));
+    assert!(matches!(
+        ReplayPlayer::new(tampered),
+        Err(ReplayError::EventMismatch(0))
+    ));
+
+    let draw = matches()
+        .matches
+        .into_iter()
+        .find(|fixture| fixture.id == "draw")
+        .unwrap();
+    let random = ReplayRecord::new(draw.seed, draw.hands, ReplayMetadata::default());
+    assert_eq!(
+        random.initial_state().unwrap(),
+        MatchState::new(draw.seed, draw.hands)
+    );
+    let mut recorder = ReplayRecorder::new(
+        ReplayRecord::with_layout(
+            draw.seed,
+            draw.hands,
+            &draw.blocked,
+            draw.first,
+            ReplayMetadata::default(),
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    for &action in &draw.actions {
+        recorder.apply_action(ReplayAction::Move(action)).unwrap();
+    }
+    recorder.apply_action(ReplayAction::Rematch).unwrap();
+    let rematch = recorder.state().clone();
+    let mut player = ReplayPlayer::new(recorder.into_record()).unwrap();
+    let end = player.record().steps.len();
+    assert_eq!(player.seek(end).unwrap(), &rematch);
+}
+
+#[test]
+fn date_seeded_daily_layout_decks_and_scoring_are_reproducible() {
+    let cards: CardCatalog = serde_json::from_str(CARDS).unwrap();
+    let world: WorldCatalog = serde_json::from_str(WORLD).unwrap();
+    let date = "2028-02-29".parse::<DailyDate>().unwrap();
+    assert_eq!(date.to_string(), "2028-02-29");
+    assert!("2027-02-29".parse::<DailyDate>().is_err());
+    let challenge = DailyChallenge::generate(date, &cards, &world).unwrap();
+    assert_eq!(
+        challenge,
+        DailyChallenge::generate(date, &cards, &world).unwrap()
+    );
+    let different =
+        DailyChallenge::generate("2028-03-01".parse().unwrap(), &cards, &world).unwrap();
+    assert_ne!(challenge.setup.seed, different.setup.seed);
+    assert!(world.npc(&challenge.opponent_id).is_some());
+    let mut first = challenge.start().unwrap();
+    let second = challenge.start().unwrap();
+    assert_eq!(first.state(), second.state());
+    assert!(first.score().is_none());
+    while let Some(action) = first.state().legal_moves().first().copied() {
+        first.apply_action(action).unwrap();
+    }
+    let score = first.score().unwrap();
+    assert_eq!(score.points + score.opponent_points, 10);
+    let final_state = first.state().clone();
+    let mut replay = ReplayPlayer::new(first.into_replay()).unwrap();
+    let end = replay.record().steps.len();
+    assert_eq!(replay.seek(end).unwrap(), &final_state);
+}
+
+#[test]
+fn achievements_track_promotions_single_combo_and_career_milestones() {
+    let world: WorldCatalog = serde_json::from_str(WORLD).unwrap();
+    let mut progress = AchievementProgress::default();
+    let chain = fixtures()
+        .cases
+        .into_iter()
+        .find(|fixture| fixture.id == "same_turn_two_promotions_change_defense_selection")
+        .unwrap();
+    let mut state =
+        MatchState::with_layout(chain.seed, chain.hands, &chain.blocked, chain.first).unwrap();
+    let events = run_actions(&mut state, &chain.actions);
+    assert_eq!(
+        progress.record_events(&state, &events),
+        [AchievementId::FirstX, AchievementId::FirstA]
+    );
+    assert!(progress.record_events(&state, &events).is_empty());
+
+    let mut hands = [[Some(card(0, 0, [0; 3], CardType::P)); HAND_SIZE]; 2];
+    hands[0][3] = Some(card(98, 4, [128, 32, 32], CardType::P));
+    hands[1][0] = Some(card(1, 85, [1; 3], CardType::P));
+    let placed = [
+        (Owner::Opponent, 0, 6),
+        (Owner::Opponent, 1, 2),
+        (Owner::Opponent, 2, 7),
+        (Owner::Opponent, 3, 10),
+        (Owner::Player, 0, 0),
+        (Owner::Player, 1, 12),
+        (Owner::Player, 2, 15),
+    ]
+    .into_iter()
+    .map(|(owner, hand_slot, pos)| PuzzlePlacement {
+        pos,
+        origin: CardOrigin { owner, hand_slot },
+        owner,
+        card: hands[owner.index()][usize::from(hand_slot)].take().unwrap(),
+    })
+    .collect();
+    let mut state = PuzzlePosition {
+        seed: 42,
+        first: Owner::Opponent,
+        blocked: Vec::new(),
+        placed,
+        hands,
+    }
+    .start()
+    .unwrap();
+    let events = state.place_card(3, 5).unwrap();
+    assert_eq!(
+        progress.record_events(&state, &events),
+        [AchievementId::ComboFour]
+    );
+
+    let fixture = matches()
+        .matches
+        .into_iter()
+        .find(|fixture| fixture.id == "perfect")
+        .unwrap();
+    let perfect = play_complete(&fixture);
+    assert_eq!(
+        progress
+            .record_match(&perfect, Some("attic_man_wake"), &world)
+            .unwrap(),
+        [AchievementId::FirstWin, AchievementId::FirstPerfect]
+    );
+    assert!(
+        progress
+            .record_match(&perfect, Some("mario"), &world)
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(
+        progress
+            .record_match(&perfect, Some("sailor_erin"), &world)
+            .unwrap(),
+        [AchievementId::TrenoChampion]
+    );
+    for npc in &world.region("memoria").unwrap().npcs {
+        progress
+            .record_match(&perfect, Some(&npc.id), &world)
+            .unwrap();
+    }
+    assert!(progress.is_unlocked(AchievementId::PhantomMasters));
+    assert_eq!(progress.defeated_phantoms().len(), 5);
+    let inventory = Inventory::new(
+        (0..100)
+            .map(|id| card(id, id, [0; 3], CardType::A))
+            .collect(),
+    )
+    .unwrap();
+    assert_eq!(
+        progress.record_inventory(&inventory),
+        [AchievementId::FullCollection, AchievementId::TheCollector]
+    );
+    assert!(progress.record_inventory(&inventory).is_empty());
+    assert_eq!(progress.unlocked().len(), AchievementId::ALL.len());
+    assert_eq!(
+        serde_json::from_str::<AchievementProgress>(&serde_json::to_string(&progress).unwrap())
+            .unwrap(),
+        progress
     );
 }
 
@@ -726,4 +1330,103 @@ fn perfect_settlement_grows_winner_and_transfers_five_atomically() {
     assert_eq!(&winner.cards()[..5], settlement.grown_hand(p));
     assert_eq!(&winner.cards()[95..], settlement.grown_hand(o));
     assert!(loser.cards().is_empty());
+}
+
+#[test]
+fn tournament_losses_reset_streak_in_all_rounds_while_draws_preserve_progress() {
+    let world: WorldCatalog = serde_json::from_str(WORLD).unwrap();
+    let perfect_fixture = matches()
+        .matches
+        .into_iter()
+        .find(|fixture| fixture.id == "perfect")
+        .unwrap();
+    let win_state = play_complete(&perfect_fixture);
+    let draw_fixture = matches()
+        .matches
+        .into_iter()
+        .find(|fixture| fixture.id == "draw")
+        .unwrap();
+    let draw_state = play_complete(&draw_fixture);
+
+    // Construct a deterministic opponent victory (loss for Player).
+    let filler = card(0, 0, [1; 3], CardType::P);
+    let mut player_hand = [filler; HAND_SIZE];
+    player_hand[0] = card(1, 0, [1; 3], CardType::P);
+    let mut opp_hand = [filler; HAND_SIZE];
+    opp_hand[0] = card(2, 0x04, [1; 3], CardType::P); // East arrow captures pos 1
+    let mut loss_state =
+        MatchState::with_layout(1, [player_hand, opp_hand], &[], Owner::Player).unwrap();
+    loss_state.place_card(0, 1).unwrap();
+    loss_state.place_card(0, 0).unwrap();
+    for slot in 1..HAND_SIZE {
+        let p_pos = (slot * 2 + 2) as u8;
+        let o_pos = (slot * 2 + 3) as u8;
+        loss_state.place_card(slot as u8, p_pos).unwrap();
+        loss_state.place_card(slot as u8, o_pos).unwrap();
+    }
+    assert!(matches!(
+        loss_state.phase(),
+        MatchPhase::Finished(MatchOutcome::PrizePick {
+            winner: Owner::Opponent,
+            ..
+        })
+    ));
+
+    let mut progress = AchievementProgress::default();
+    // Round 1 (advance_on: Win): loss and draw keep streak at 0; win advances to 1.
+    progress
+        .record_match(&loss_state, Some("attic_man_wake"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 0);
+    progress
+        .record_match(&draw_state, Some("attic_man_wake"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 0);
+    progress
+        .record_match(&win_state, Some("attic_man_wake"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 1);
+
+    // Round 2 (advance_on: Win): draw preserves 1; loss resets streak to 0.
+    progress
+        .record_match(&draw_state, Some("mario"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 1);
+    progress
+        .record_match(&loss_state, Some("mario"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 0);
+    assert!(!progress.is_unlocked(AchievementId::TrenoChampion));
+
+    // Re-climb Round 1 -> Round 2 -> Round 3 (advance_on: DecisiveResult).
+    progress
+        .record_match(&win_state, Some("attic_man_wake"), &world)
+        .unwrap();
+    progress
+        .record_match(&win_state, Some("cardona_bishop"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 2);
+
+    // Round 3: draw preserves 2; loss resets to 0.
+    progress
+        .record_match(&draw_state, Some("sailor_erin"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 2);
+    progress
+        .record_match(&loss_state, Some("sailor_erin"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 0);
+
+    // Full 3-round sweep unlocks TrenoChampion.
+    progress
+        .record_match(&win_state, Some("attic_man_wake"), &world)
+        .unwrap();
+    progress
+        .record_match(&win_state, Some("mario"), &world)
+        .unwrap();
+    let unlocked = progress
+        .record_match(&win_state, Some("sailor_erin"), &world)
+        .unwrap();
+    assert_eq!(progress.tournament_rounds_won(), 3);
+    assert_eq!(unlocked, [AchievementId::TrenoChampion]);
 }
